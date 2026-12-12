@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yūgen | Panjabi</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#6B8F7A;--dark:#2F3E36;--cream:#F1EBDA;--bg:#F7F6F1;--line:#e4e1d6;--danger:#b5483b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Bengali',system-ui,sans-serif;background:var(--bg);color:var(--dark);line-height:1.5}
+button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--green);cursor:pointer}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:none;padding:8px 10px;cursor:pointer;color:var(--dark);border-radius:6px}
+nav button:hover{background:var(--cream)}
+.badge{background:var(--green);color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-left:4px}
+.hero{background:linear-gradient(135deg,var(--green),#4f6f5e);color:#fff;padding:48px 20px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;opacity:.92}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:3/4;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--green);font-weight:700;font-size:20px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{margin:0;font-size:16px}
+.price{font-weight:700;color:var(--green)}
+.btn{background:var(--green);color:#fff;border:none;padding:9px 14px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:none;color:var(--dark);border:1px solid var(--line)}
+.btn.danger{background:var(--danger)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.small{padding:5px 9px;font-size:13px}
+.section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;background:#fff}
+label{font-size:14px;display:block;margin-bottom:10px}
+label input,label select,label textarea{margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;background:var(--cream)}
+.tag.pending{background:#f6e7b8}.tag.confirmed{background:#cfe5d6}.tag.cancelled{background:#f0cfc9}
+.muted{color:#777;font-size:14px}
+.cartline{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sm{width:56px;height:70px;background:var(--cream);border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:700;font-size:11px;flex-shrink:0}
+.sm img{width:100%;height:100%;object-fit:cover}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.hidden{display:none!important}
+.ok{background:#cfe5d6;border-radius:10px;padding:12px;margin-bottom:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:12px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:60;max-width:90vw}
+.wa{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;border-radius:99px;padding:12px 16px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:40;display:flex;align-items:center;gap:8px;font-weight:600}
+.soc-row{display:flex;gap:12px;justify-content:center;margin-top:10px}
+.soc{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
+@media(max-width:600px){.hero h1{font-size:24px}nav button{padding:6px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="go('shop')">
+    <img id="logo-img" class="hidden" alt="" style="height:40px;width:auto;border-radius:8px">
+    <svg id="logo-svg" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#6B8F7A"/><path d="M9 11h5l6 9 6-9h5l-8 12v9h-6v-9z" fill="#F1EBDA"/></svg>
+    <span id="logo-name"></span>
+  </div>
+  <nav>
+    <button onclick="go('shop')">শপ</button>
+    <button onclick="go('cart')">কার্ট <span class="badge" id="cart-count">0</span></button>
+    <button onclick="go('acc')">আমার অ্যাকাউন্ট</button>
+    <button onclick="go('admin')">অ্যাডমিন</button>
+  </nav>
+</header>
+
+<section id="v-shop" class="view">
+  <div class="hero"><h1 id="hero-title"></h1><p id="hero-text"></p></div>
+  <main><div id="filters"></div><div class="grid" id="grid"></div></main>
+</section>
+<section id="v-cart" class="view hidden"><main><div id="cart-body"></div></main></section>
+<section id="v-acc" class="view hidden"><main><div id="acc-body"></div></main></section>
+<section id="v-admin" class="view hidden"><main><div id="admin-body"></div></main></section>
+
+<footer id="footer" style="text-align:center;padding:24px;color:#777;font-size:14px"></footer>
+<a class="wa" href="https://wa.me/8801855644113" target="_blank" rel="noopener">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg>সাপোর্ট
+</a>
+<div class="modal" id="pm" onclick="if(event.target===this)closePM()"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ================= CONFIG =================
+const FB = {
+  apiKey: "AIzaSyDKSrN-ZpKNI3GEwZlHMATblwFcLn-f-kY",
+  authDomain: "yegen-14b9a.firebaseapp.com",
+  projectId: "yegen-14b9a",
+  storageBucket: "yegen-14b9a.firebasestorage.app",
+  messagingSenderId: "160295928728",
+  appId: "1:160295928728:web:779d4503a9f0fc572b21ed"
+};
+const OWNER_EMAIL = 'rmdlimon60@gmail.com';
+firebase.initializeApp(FB);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// ================= HELPERS =================
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const taka = n => '৳ ' + Number(n).toLocaleString('en-US');
+const normPhone = p => String(p || '').replace(/\D/g, '').replace(/^88/, '');
+const STAT = {pending:'পেন্ডিং', confirmed:'কনফার্মড', delivered:'ডেলিভারড', cancelled:'বাতিল'};
+const DS = {name:'Yūgen', tagline:'প্রিমিয়াম পাঞ্জাবি কালেকশন', hero:'উৎসব ও বিশেষ দিনের জন্য আপনার সেরা পাঞ্জাবি', phone:'01855644113', color:'#6B8F7A', delivery:80, fabrics:['সুতি','কটন','লিনেন','সিল্ক','স্টিচ'], tiers:['লাক্সারি','মিডিয়াম','বেসিক'], social:{facebook:'',instagram:'',tiktok:'',youtube:''}, logo:''};
+const SAMPLE = [
+  {code:'74', name:'Classic White Panjabi', price:2500, stock:10, fabric:'সুতি', tier:'মিডিয়াম', color:'সাদা', desc:'কালো-সাদা এমব্রয়ডারি কলার ও প্ল্যাকেটসহ প্রিমিয়াম পাঞ্জাবি।', image:''},
+  {code:'76', name:'Maroon Embroidered Panjabi', price:2600, stock:10, fabric:'কটন', tier:'মিডিয়াম', color:'মেরুন', desc:'মেরুন রঙের পাঞ্জাবি, সাদা-মেরুন এমব্রয়ডারি কলার।', image:''},
+  {code:'77', name:'Teal Embroidered Panjabi', price:2600, stock:10, fabric:'লিনেন', tier:'লাক্সারি', color:'টিল', desc:'টিল রঙের পাঞ্জাবি, এমব্রয়ডারি কলার ও পকেট ট্রিম।', image:''}
+];
+const SOC = [
+  ['facebook','Facebook','<path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/>'],
+  ['instagram','Instagram','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/>'],
+  ['tiktok','TikTok','<path d="M16 3c.3 2.5 2 4.3 4.5 4.5v3.2c-1.6 0-3.1-.5-4.5-1.4v6.2a5.5 5.5 0 1 1-5.5-5.5v3.3a2.2 2.2 0 1 0 2.2 2.2V3z"/>'],
+  ['youtube','YouTube','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="#fff"/>']
+];
+function msg(e){
+  const m = {'auth/email-already-in-use':'এই ইমেইলে আগে অ্যাকাউন্ট খোলা হয়েছে','auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','auth/wrong-password':'ইমেইল বা পাসওয়ার্ড ভুল','auth/user-not-found':'ইমেইল বা পাসওয়ার্ড ভুল','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','auth/invalid-email':'ইমেইল ঠিক নেই','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে, একটু পরে আবার চেষ্টা করুন'};
+  return m[e.code] || e.message;
+}
+function shrink(file){
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 600 / Math.max(im.width, im.height));
+        const c = document.createElement('canvas');
+        c.width = im.width * k; c.height = im.height * k;
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', .8));
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+let tt;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => t.style.display = 'none', 2600); }
+
+// ================= STATE =================
+let S = {...DS};
+let P = [], O = [], users = null;
+let C = JSON.parse(localStorage.getItem('yg_cart') || '[]');
+let me = null, prof = null, unsubO = null;
+let view = 'shop', loginRole = 'admin', ownerRoute = false;
+let adminTab = 'orders', accTab = 'login', editId = null, fF = '', fT = '', lastNo = null;
+
+function effRole(){
+  if (!me || !me.emailVerified) return '';
+  if (me.email === OWNER_EMAIL) return 'owner';
+  return (prof && prof.role) || 'customer';
+}
+const isStaff = r => ['owner','admin','moderator'].includes(r);
+
+// ================= REALTIME DATA =================
+db.collection('products').onSnapshot(s => { P = s.docs.map(d => ({id:d.id, ...d.data()})); render(); }, e => toast('প্রোডাক্ট লোড ব্যর্থ: ' + e.message));
+db.collection('settings').doc('site').onSnapshot(d => { if (d.exists) S = {...S, ...d.data()}; applySettings(); render(); });
+db.collection('settings').doc('cats').onSnapshot(d => { if (d.exists) S = {...S, ...d.data()}; render(); });
+
+function subscribeOrders(){
+  if (unsubO){ unsubO(); unsubO = null; }
+  const r = effRole();
+  if (!r){ O = []; render(); return; }
+  const q = isStaff(r) ? db.collection('orders') : db.collection('orders').where('uid', '==', me.uid);
+  unsubO = q.onSnapshot(s => {
+    O = s.docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    render();
+  }, e => toast('অর্ডার লোড ব্যর্থ: ' + e.message));
+}
+auth.onAuthStateChanged(async u => {
+  me = u; prof = null;
+  if (u && u.emailVerified){
+    const d = await db.collection('users').doc(u.uid).get();
+    prof = d.exists ? d.data() : {role:'customer', name: u.displayName || ''};
+  }
+  subscribeOrders(); render();
+});
+
+// ================= RENDER =================
+function render(){
+  updateBadge(); renderShop();
+  if (view === 'cart') renderCart();
+  if (view === 'acc') renderAcc();
+  if (view === 'admin') renderAdmin();
+}
+function go(v){
+  view = v;
+  document.querySelectorAll('.view').forEach(x => x.classList.toggle('hidden', x.id !== 'v-' + v));
+  render(); window.scrollTo(0, 0);
+}
+function updateBadge(){ $('#cart-count').textContent = C.reduce((s, l) => s + l.qty, 0); }
+function saveCart(){ localStorage.setItem('yg_cart', JSON.stringify(C)); updateBadge(); }
+function applySettings(){
+  document.documentElement.style.setProperty('--green', S.color);
+  document.title = S.name + ' | Panjabi';
+  $('#logo-name').textContent = S.name;
+  $('#logo-img').src = S.logo || '';
+  $('#logo-img').classList.toggle('hidden', !S.logo);
+  $('#logo-svg').classList.toggle('hidden', !!S.logo);
+  $('#hero-title').textContent = S.tagline;
+  $('#hero-text').textContent = S.hero;
+  $('#footer').innerHTML = esc(S.name) + ' · যোগাযোগ: ' + esc(S.phone) + '<div class="soc-row">' + SOC.map(([k, l, ico]) => `<a class="soc" title="${l}" href="${esc((S.social || {})[k] || '#')}" target="_blank" rel="noopener" onclick="if(!(S.social||{})['${k}']){event.preventDefault();toast('${l} লিংক এখনো যোগ করা হয়নি')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">${ico}</svg></a>`).join('') + '</div>';
+}
+
+// ---------- SHOP ----------
+function chips(list, cur, key){
+  return `<button class="btn small ${cur ? 'ghost' : ''}" onclick="${key}='';render()">সব</button>` +
+    list.map(x => `<button class="btn small ${cur === x ? '' : 'ghost'}" onclick="${key}='${x}';render()">${x}</button>`).join('');
+}
+function renderShop(){
+  $('#filters').innerHTML = `<div class="tabs"><span class="muted">ফেব্রিক:</span>${chips(S.fabrics, fF, 'fF')}</div><div class="tabs"><span class="muted">স্টেজ:</span>${chips(S.tiers, fT, 'fT')}</div>`;
+  const list = P.filter(p => (!fF || p.fabric === fF) && (!fT || p.tier === fT));
+  $('#grid').innerHTML = list.map(p => `
+    <div class="card">
+      <div class="thumb">${p.image ? `<img src="${p.image}" alt="">` : 'CODE-' + esc(p.code)}</div>
+      <div class="info">
+        <h3>${esc(p.name)}</h3>
+        <div class="muted">${esc(p.desc)}</div>
+        <div class="price">${taka(p.price)}</div>
+        <button class="btn" onclick="openProduct('${p.id}')">${p.stock <= 0 ? 'স্টক শেষ' : 'বিস্তারিত ও অর্ডার'}</button>
+      </div>
+    </div>`).join('') || '<p class="muted">কোনো প্রোডাক্ট নেই।</p>';
+}
+function openProduct(id){
+  const p = P.find(x => x.id === id); if (!p) return;
+  $('#pm').innerHTML = `<div class="box">
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <div class="thumb" style="width:160px;border-radius:10px">${p.image ? `<img src="${p.image}" alt="">` : 'CODE-' + esc(p.code)}</div>
+      <div style="flex:1;min-width:180px">
+        <h2 style="margin:0 0 6px">${esc(p.name)}</h2>
+        <div class="muted">${[p.fabric, p.tier].filter(Boolean).map(esc).join(' · ')}</div>
+        <p>${esc(p.desc)}</p>
+        <div class="price" style="font-size:20px">${taka(p.price)}</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" ${p.stock <= 0 ? 'disabled' : ''} onclick="buyNow('${p.id}')">অর্ডার করুন</button>
+      <button class="btn ghost" ${p.stock <= 0 ? 'disabled' : ''} onclick="addCart('${p.id}');closePM()">কার্টে যোগ করুন</button>
+      <button class="btn ghost" onclick="closePM()">বন্ধ</button>
+    </div></div>`;
+  $('#pm').classList.add('open');
+}
+function closePM(){ $('#pm').classList.remove('open'); }
+function addCart(id){
+  const p = P.find(x => x.id === id); if (!p) return;
+  const l = C.find(x => x.id === id);
+  if ((l ? l.qty : 0) >= p.stock) return toast('স্টকে আর নেই');
+  if (l) l.qty++; else C.push({id, qty:1});
+  lastNo = null; saveCart(); toast('কার্টে যোগ হয়েছে');
+}
+function buyNow(id){ addCart(id); closePM(); go('cart'); }
+
+// ---------- CART & CHECKOUT ----------
+function chg(id, d){
+  const l = C.find(x => x.id === id), p = P.find(x => x.id === id);
+  if (!l) return;
+  if (d === 0) C = C.filter(x => x.id !== id);
+  else {
+    if (d > 0 && p && l.qty >= p.stock) return toast('স্টকে আর নেই');
+    l.qty += d;
+    if (l.qty < 1) C = C.filter(x => x.id !== id);
+  }
+  saveCart(); renderCart();
+}
+function renderCart(){
+  const box = $('#cart-body');
+  if (!me || !me.emailVerified){
+    box.innerHTML = `<div class="section" style="max-width:480px;margin:0 auto"><p>অর্ডার করতে আগে আপনার অ্যাকাউন্টে লগইন করুন। এতে আপনি প্রোফাইলে অর্ডারের স্ট্যাটাস ও কনফার্মেশন মেসেজ পাবেন।</p><button class="btn" onclick="go('acc')">লগইন / অ্যাকাউন্ট খুলুন</button></div>`;
+    return;
+  }
+  const lines = C.map(l => { const p = P.find(x => x.id === l.id); return p ? {...p, qty:l.qty} : null; }).filter(Boolean);
+  const sub = lines.reduce((s, l) => s + l.price * l.qty, 0);
+  const banner = lastNo ? `<div class="ok">অর্ডার সফলভাবে পাঠানো হয়েছে। অর্ডার নং: <b>${lastNo}</b>। কনফার্ম হলে আপনার প্রোফাইলে জানানো হবে।</div>` : '';
+  if (!lines.length){ box.innerHTML = banner + `<p class="muted">কার্ট খালি। <a href="#" onclick="go('shop');return false">শপে যান</a></p>`; return; }
+  box.innerHTML = banner + `
+    <div class="section">${lines.map(l => `
+      <div class="cartline">
+        <div class="sm">${l.image ? `<img src="${l.image}" alt="">` : 'CODE-' + esc(l.code)}</div>
+        <div style="flex:1">
+          <b>${esc(l.name)}</b>
+          <div class="muted">${taka(l.price)}</div>
+          <div class="row" style="margin-top:4px">
+            <button class="btn small ghost" onclick="chg('${l.id}',-1)">−</button>
+            <span>${l.qty}</span>
+            <button class="btn small ghost" onclick="chg('${l.id}',1)">+</button>
+            <button class="btn small danger" onclick="chg('${l.id}',0)">মুছুন</button>
+          </div>
+        </div>
+        <b>${taka(l.price * l.qty)}</b>
+      </div>`).join('')}
+      <div style="text-align:right;margin-top:12px" class="muted">
+        সাবটোটাল: ${taka(sub)}<br>ডেলিভারি: ${taka(S.delivery)}<br>
+        <b style="font-size:18px;color:var(--dark)">মোট: ${taka(sub + S.delivery)}</b>
+      </div>
+    </div>
+    <form class="section" onsubmit="placeOrder(event)">
+      <h3 style="margin-top:0">অর্ডার তথ্য</h3>
+      <label>নাম<input name="name" required></label>
+      <label>ফোন নম্বর<input name="phone" required></label>
+      <label>ঠিকানা<textarea name="address" rows="2" required></textarea></label>
+      <label>পেমেন্ট পদ্ধতি<select name="pay"><option>ক্যাশ অন ডেলিভারি</option><option>বিকাশ</option><option>নগদ</option></select></label>
+      <button class="btn" style="width:100%">অর্ডার পাঠান</button>
+    </form>`;
+}
+async function placeOrder(ev){
+  ev.preventDefault();
+  if (!me) return;
+  const d = new FormData(ev.target);
+  const items = C.map(l => { const p = P.find(x => x.id === l.id); return p ? {id:p.id, name:p.name, code:p.code, price:p.price, qty:l.qty} : null; }).filter(Boolean);
+  if (!items.length) return toast('কার্ট খালি');
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const o = {
+    no: 'YG' + Date.now().toString().slice(-7), uid: me.uid, status: 'pending',
+    name: d.get('name'), phone: d.get('phone'), address: d.get('address'), pay: d.get('pay'),
+    items, subtotal, delivery: S.delivery, total: subtotal + S.delivery,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  try{
+    await db.collection('orders').add(o);
+    lastNo = o.no; C = []; saveCart(); render(); toast('অর্ডার পাঠানো হয়েছে');
+  }catch(e){ toast('অর্ডার পাঠানো যায়নি: ' + e.message); }
+}
+
+// ---------- ACCOUNT (customer profile) ----------
+function renderAcc(){
+  const root = $('#acc-body');
+  if (!me){
+    root.innerHTML = `<div class="section" style="max-width:420px;margin:0 auto">
+      <div class="tabs"><button class="btn small ${accTab === 'login' ? '' : 'ghost'}" onclick="accTab='login';render()">লগইন</button><button class="btn small ${accTab === 'signup' ? '' : 'ghost'}" onclick="accTab='signup';render()">নতুন অ্যাকাউন্ট</button></div>
+      ${accTab === 'login' ? `${loginForm()}<p class="muted"><a href="#" onclick="resetPw();return false">পাসওয়ার্ড ভুলে গেছেন?</a></p>`
+        : `<form onsubmit="doSignup(event)"><label>নাম<input name="n" required></label><label>ইমেইল<input type="email" name="e" required></label><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input type="password" name="p" minlength="6" required></label><button class="btn" style="width:100%">অ্যাকাউন্ট খুলুন</button></form><p class="muted">অ্যাকাউন্ট খোলার পর ইমেইলে কনফার্মেশন লিংক যাবে।</p>`}
+    </div>`;
+    return;
+  }
+  if (!me.emailVerified){
+    root.innerHTML = `<div class="section" style="max-width:420px;margin:0 auto"><p>আপনার ইমেইল (${esc(me.email)}) এখনো কনফার্ম হয়নি। ইনবক্স বা স্প্যাম ফোল্ডারের লিংকে ক্লিক করুন।</p><div class="row"><button class="btn" onclick="resendVerify()">আবার পাঠান</button><button class="btn ghost" onclick="logout()">লগআউট</button></div></div>`;
+    return;
+  }
+  const r = effRole();
+  const mine = O.filter(o => o.uid === me.uid);
+  root.innerHTML = `
+    <div class="section"><div class="row" style="justify-content:space-between">
+      <div><b>${esc(prof?.name || me.displayName || '')}</b><div class="muted">${esc(me.email)}</div></div>
+      <button class="btn ghost small" onclick="logout()">লগআউট</button>
+    </div></div>
+    ${isStaff(r) ? `<div class="section"><button class="btn" onclick="go('admin')">অ্যাডমিন প্যানেল খুলুন</button></div>` :
+      `<div class="section"><h3 style="margin-top:0">অ্যাডমিন বা মডারেটর অ্যাক্সেস</h3>${prof?.requestedRole
+        ? `<p class="muted">রিকোয়েস্ট পাঠানো হয়েছে: ${esc(prof.requestedRole)}। অনুমোদন পেলে এখানেই প্যানেল দেখাবে।</p>`
+        : `<div class="row"><select id="rq"><option value="moderator">মডারেটর</option><option value="admin">অ্যাডমিন</option></select><button class="btn small" onclick="reqAccess()">রিকোয়েস্ট পাঠান</button></div>`}</div>`}
+    <h3>আমার অর্ডার</h3>
+    ${mine.length ? mine.map(orderCard).join('') : '<p class="muted">এখনো কোনো অর্ডার নেই।</p>'}`;
+}
+function orderCard(o){
+  return `<div class="section"><b>${o.no}</b> · ${taka(o.total)} <span class="tag ${o.status}">${STAT[o.status]}</span>
+    ${o.status === 'confirmed' ? '<p class="ok" style="margin:10px 0 0">✅ আপনার অর্ডারটি কনফার্ম করা হয়েছে।</p>' : ''}
+    ${o.status === 'delivered' ? '<p class="muted">পণ্য ডেলিভারি হয়েছে। ধন্যবাদ!</p>' : ''}
+    ${o.status === 'pending' ? '<p class="muted">অর্ডার যাচাই চলছে, কনফার্ম হলে এখানে জানানো হবে।</p>' : ''}
+    ${o.status === 'cancelled' ? '<p class="muted">এই অর্ডারটি বাতিল করা হয়েছে।</p>' : ''}</div>`;
+}
+function loginForm(){
+  return `<form onsubmit="doLogin(event)"><label>ইমেইল<input type="email" name="e" required></label><label>পাসওয়ার্ড<input type="password" name="p" required></label><button class="btn" style="width:100%">লগইন</button></form>`;
+}
+async function doSignup(ev){
+  ev.preventDefault();
+  const d = new FormData(ev.target);
+  try{
+    const c = await auth.createUserWithEmailAndPassword(d.get('e'), d.get('p'));
+    await c.user.updateProfile({displayName: d.get('n')});
+    await db.collection('users').doc(c.user.uid).set({name: d.get('n'), email: d.get('e'), role: 'customer', requestedRole: '', createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+    await c.user.sendEmailVerification();
+    await auth.signOut();
+    toast('কনফার্মেশন ইমেইল পাঠানো হয়েছে। লিংকে ক্লিক করে তারপর লগইন করুন');
+  }catch(e){ toast(msg(e)); }
+}
+async function doLogin(ev){
+  ev.preventDefault();
+  const d = new FormData(ev.target);
+  try{
+    const c = await auth.signInWithEmailAndPassword(d.get('e'), d.get('p'));
+    if (!c.user.emailVerified){
+      await auth.signOut();
+      return toast('আগে আপনার ইমেইল কনফার্ম করুন');
+    }
+    toast('লগইন সফল');
+  }catch(e){ toast(msg(e)); }
+}
+async function resendVerify(){ try{ await me.sendEmailVerification(); toast('আবার পাঠানো হয়েছে'); }catch(e){ toast(msg(e)); } }
+async function resetPw(){
+  const e = prompt('আপনার ইমেইল লিখুন');
+  if (!e) return;
+  try{ await auth.sendPasswordResetEmail(e); toast('পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে'); }catch(err){ toast(msg(err)); }
+}
+function logout(){ auth.signOut(); toast('লগআউট হয়েছে'); }
+async function reqAccess(){
+  const v = $('#rq').value;
+  try{
+    await db.collection('users').doc(me.uid).update({requestedRole: v});
+    prof = {...prof, requestedRole: v};
+    const a = document.createElement('a');
+    a.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent('Access request: ' + v) +
+      '&body=' + encodeURIComponent('নাম: ' + (prof.name || '') + '\nইমেইল: ' + me.email + '\nচাওয়া: ' + v);
+    a.click();
+    renderAcc(); toast('রিকোয়েস্ট পাঠানো হয়েছে');
+  }catch(e){ toast(msg(e)); }
+}
+
+// ---------- ADMIN PANEL ----------
+const PERMS = {owner:['orders','products','cats','site','access'], admin:['orders','products','cats'], moderator:['orders']};
+function renderAdmin(){
+  const root = $('#admin-body');
+  if (!me || !me.emailVerified){ root.innerHTML = loginBox(); return; }
+  const r = effRole();
+  if (!PERMS[r]){
+    root.innerHTML = `<div class="section" style="max-width:480px;margin:0 auto"><p>আপনার অ্যাডমিন অ্যাক্সেস নেই। অ্যাকাউন্ট পেজ থেকে রিকোয়েস্ট পাঠাতে পারেন।</p><div class="row"><button class="btn" onclick="go('acc')">অ্যাকাউন্ট</button><button class="btn ghost" onclick="logout()">লগআউট</button></div></div>`;
+    return;
+  }
+  const allowed = PERMS[r];
+  if (!allowed.includes(adminTab)) adminTab = 'orders';
+  const LAB = {orders:'অর্ডার', products:'প্রোডাক্ট', cats:'ফেব্রিক ও স্টেজ', site:'সাইট সেটিংস', access:'অ্যাক্সেস'};
+  const V = {orders: ordersPanel, products: productsPanel, cats: catsPanel, site: sitePanel, access: accessPanel};
+  const pending = O.filter(o => o.status === 'pending').length;
+  root.innerHTML = `
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <div class="muted">লগইন: <b>${esc(me.email)}</b> (${({owner:'ওনার', admin:'অ্যাডমিন', moderator:'মডারেটর'})[r]})</div>
+      <button class="btn ghost small" onclick="logout()">লগআউট</button>
+    </div>
+    <div class="tabs">${allowed.map(k => `<button class="btn small ${adminTab === k ? '' : 'ghost'}" onclick="adminTab='${k}';render()">${LAB[k]}${k === 'orders' && pending ? ` <span class="badge">${pending}</span>` : ''}</button>`).join('')}</div>
+    ${V[adminTab]()}`;
+}
+function loginBox(){
+  if (ownerRoute) return `<div class="section" style="max-width:380px;margin:20px auto"><h3 style="margin-top:0">ওনার লগইন</h3>${loginForm()}</div>`;
+  return `<div class="section" style="max-width:380px;margin:20px auto">
+    <div class="tabs"><button class="btn small ${loginRole === 'admin' ? '' : 'ghost'}" onclick="loginRole='admin';render()">অ্যাডমিন লগইন</button><button class="btn small ${loginRole === 'moderator' ? '' : 'ghost'}" onclick="loginRole='moderator';render()">মডারেটর লগইন</button></div>
+    <p class="muted">${loginRole === 'admin' ? 'অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।' : 'মডারেটর অ্যাকাউন্ট দিয়ে লগইন করুন।'}</p>
+    ${loginForm()}</div>`;
+}
+function ordersPanel(){
+  const pend = O.filter(o => o.status === 'pending');
+  const conf = O.filter(o => o.status === 'confirmed');
+  const done = O.filter(o => o.status === 'delivered' || o.status === 'cancelled');
+  return `<h3 style="margin-top:0">নতুন / পেন্ডিং (${pend.length})</h3>${ordersTable(pend)}
+    <h3 style="margin-top:24px">কনফার্মড (${conf.length})</h3>${ordersTable(conf)}
+    <h3 style="margin-top:24px">ডেলিভারড / বাতিল (${done.length})</h3>${ordersTable(done)}`;
+}
+function ordersTable(list){
+  if (!list.length) return '<p class="muted">এই ক্যাটাগরিতে কোনো অর্ডার নেই।</p>';
+  return `<div style="overflow:auto"><table>
+    <tr><th>নং</th><th>তারিখ</th><th>কাস্টমার</th><th>আইটেম</th><th>মোট</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>
+    ${list.map(o => `<tr>
+      <td>${o.no}</td>
+      <td>${o.createdAt ? new Date(o.createdAt.seconds * 1000).toLocaleString('en-GB') : ''}</td>
+      <td>${esc(o.name)}<br><span class="muted">${esc(o.phone)}</span><br><span class="muted">${esc(o.address)}<br>${esc(o.pay)}</span></td>
+      <td>${o.items.map(i => `${esc(i.name)} × ${i.qty}`).join('<br>')}</td>
+      <td>${taka(o.total)}</td>
+      <td><span class="tag ${o.status}">${STAT[o.status]}</span></td>
+      <td>
+        ${o.status === 'pending' ? `<button class="btn small" onclick="setOrder('${o.id}','confirmed')">কনফার্ম</button> <button class="btn small danger" onclick="setOrder('${o.id}','cancelled')">বাতিল</button>` : ''}
+        ${o.status === 'confirmed' ? `<button class="btn small" onclick="setOrder('${o.id}','delivered')">ডেলিভারড</button> <button class="btn small danger" onclick="setOrder('${o.id}','cancelled')">বাতিল</button>` : ''}
+        <a class="btn small ghost" target="_blank" rel="noopener" href="https://wa.me/88${normPhone(o.phone)}?text=${encodeURIComponent('আসসালামু আলাইকুম ' + o.name + ', আপনার Yūgen অর্ডার ' + o.no + ' সম্পর্কে যোগাযোগ করছি।')}">মেসেজ</a>
+      </td>
+    </tr>`).join('')}
+  </table></div>`;
+}
+async function setOrder(id, st){
+  const ref = db.collection('orders').doc(id);
+  try{
+    await db.runTransaction(async t => {
+      const o = (await t.get(ref)).data();
+      if (!o) throw new Error('অর্ডার পাওয়া যায়নি');
+      if (st === 'confirmed' && o.status === 'pending'){
+        const prods = await Promise.all(o.items.map(i => t.get(db.collection('products').doc(i.id))));
+        prods.forEach((p, k) => { if (!p.exists || p.data().stock < o.items[k].qty) throw new Error(o.items[k].name + ': স্টক নেই'); });
+        prods.forEach((p, k) => t.update(p.ref, {stock: p.data().stock - o.items[k].qty}));
+      }
+      if (st === 'cancelled' && o.status === 'confirmed'){
+        const prods = await Promise.all(o.items.map(i => t.get(db.collection('products').doc(i.id))));
+        prods.forEach((p, k) => { if (p.exists) t.update(p.ref, {stock: p.data().stock + o.items[k].qty}); });
+      }
+      t.update(ref, {status: st});
+    });
+    toast('স্ট্যাটাস আপডেট হয়েছে');
+  }catch(e){ toast(e.message || 'ব্যর্থ হয়েছে'); }
+}
+function productsPanel(){
+  const e = P.find(x => x.id === editId) || {};
+  return `
+    <div class="section">
+      <h3 style="margin-top:0">${editId ? 'প্রোডাক্ট এডিট' : 'নতুন প্রোডাক্ট'}</h3>
+      <form onsubmit="saveProduct(event)">
+        <div class="row">
+          <label style="flex:1">কোড<input name="code" value="${esc(e.code || '')}" required></label>
+          <label style="flex:2">নাম<input name="name" value="${esc(e.name || '')}" required></label>
+        </div>
+        <div class="row">
+          <label style="flex:1">দাম (৳)<input type="number" name="price" value="${e.price ?? ''}" required></label>
+          <label style="flex:1">স্টক<input type="number" name="stock" value="${e.stock ?? 10}" required></label>
+          <label style="flex:1">রং<input name="color" value="${esc(e.color || '')}"></label>
+        </div>
+        <div class="row">
+          <label style="flex:1">ফেব্রিক<select name="fabric">${S.fabrics.map(x => `<option ${e.fabric === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+          <label style="flex:1">স্টেজ<select name="tier">${S.tiers.map(x => `<option ${e.tier === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+        </div>
+        <label>বিবরণ<textarea name="desc" rows="2">${esc(e.desc || '')}</textarea></label>
+        <label>ছবি (নতুন ছবি দিলে পুরনোটা বদলাবে)<input type="file" name="img" accept="image/*"></label>
+        <div class="row">
+          <button class="btn">${editId ? 'আপডেট' : 'যোগ করুন'}</button>
+          ${editId ? `<button type="button" class="btn ghost" onclick="editId=null;render()">বাতিল</button>` : ''}
+        </div>
+      </form>
+    </div>
+    ${P.length ? '' : `<button class="btn ghost" onclick="seed()">উদাহরণ প্রোডাক্ট যোগ করুন</button>`}
+    <div style="overflow:auto"><table>
+      <tr><th>কোড</th><th>নাম</th><th>দাম</th><th>স্টক</th><th></th></tr>
+      ${P.map(p => `<tr><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${taka(p.price)}</td><td>${p.stock}</td>
+        <td><button class="btn small ghost" onclick="editId='${p.id}';render()">এডিট</button>
+        <button class="btn small danger" onclick="delProduct('${p.id}')">মুছুন</button></td></tr>`).join('')}
+    </table></div>`;
+}
+async function saveProduct(ev){
+  ev.preventDefault();
+  const d = new FormData(ev.target);
+  const f = d.get('img');
+  const cur = editId ? P.find(x => x.id === editId) : null;
+  const obj = {
+    code: d.get('code').trim(), name: d.get('name').trim(), price: +d.get('price'), stock: +d.get('stock'),
+    fabric: d.get('fabric'), tier: d.get('tier'), color: d.get('color'), desc: d.get('desc'),
+    image: (f && f.size) ? await shrink(f) : (cur?.image || '')
+  };
+  try{
+    if (editId){ await db.collection('products').doc(editId).update(obj); editId = null; }
+    else await db.collection('products').add(obj);
+    toast('প্রোডাক্ট সেভ হয়েছে');
+  }catch(e){ toast('সেভ ব্যর্থ: ' + e.message); }
+}
+async function delProduct(id){
+  try{ await db.collection('products').doc(id).delete(); toast('প্রোডাক্ট মুছে ফেলা হয়েছে'); }
+  catch(e){ toast('মুছতে পারেনি: ' + e.message); }
+}
+async function seed(){
+  for (const p of SAMPLE) await db.collection('products').add(p);
+  toast('উদাহরণ প্রোডাক্ট যোগ হয়েছে');
+}
+function catsPanel(){
+  return `<div class="section">
+    <h3 style="margin-top:0">ফেব্রিক</h3>
+    <form class="row" onsubmit="saveCats(event,'fabrics')"><input name="v" value="${S.fabrics.map(esc).join(', ')}" style="flex:1"><button class="btn">সেভ</button></form>
+    <h3>স্টেজ</h3>
+    <form class="row" onsubmit="saveCats(event,'tiers')"><input name="v" value="${S.tiers.map(esc).join(', ')}" style="flex:1"><button class="btn">সেভ</button></form>
+    <p class="muted">কমা (,) দিয়ে আলাদা করুন।</p></div>`;
+}
+async function saveCats(ev, key){
+  ev.preventDefault();
+  const list = ev.target.v.value.split(',').map(s => s.trim()).filter(Boolean);
+  if (!list.length) return toast('কমপক্ষে একটা লিখুন');
+  try{ await db.collection('settings').doc('cats').set({[key]: list}, {merge: true}); toast('সেভ হয়েছে'); }
+  catch(e){ toast('সেভ ব্যর্থ: ' + e.message); }
+}
+function sitePanel(){
+  if (effRole() !== 'owner') return '<p class="muted">শুধু ওনার এটা বদলাতে পারবে।</p>';
+  const so = S.social || {};
+  return `
+    <div class="section">
+      <h3 style="margin-top:0">লোগো</h3>
+      <div class="row">
+        <div style="width:90px;height:60px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:12px">${S.logo ? `<img src="${S.logo}" style="max-width:100%;max-height:100%" alt="">` : 'কোনো লোগো নেই'}</div>
+        <input type="file" accept="image/*" style="flex:1" onchange="uploadLogo(this)">
+        <button type="button" class="btn ghost small" onclick="removeLogo()">মুছুন</button>
+      </div>
+    </div>
+    <form class="section" onsubmit="saveSite(event)">
+      <h3 style="margin-top:0">সাইট সেটিংস</h3>
+      <label>সাইটের নাম<input name="name" value="${esc(S.name)}"></label>
+      <label>ট্যাগলাইন<input name="tagline" value="${esc(S.tagline)}"></label>
+      <label>হিরো টেক্সট<textarea name="hero" rows="2">${esc(S.hero)}</textarea></label>
+      <div class="row">
+        <label style="flex:1">ফোন নম্বর<input name="phone" value="${esc(S.phone)}"></label>
+        <label style="flex:1">ডেলিভারি চার্জ (৳)<input type="number" name="delivery" value="${S.delivery}"></label>
+        <label style="width:120px">থিম কালার<input type="color" name="color" value="${S.color}"></label>
+      </div>
+      <h3>সোশ্যাল মিডিয়া লিংক</h3>
+      <label>Facebook<input name="facebook" value="${esc(so.facebook || '')}"></label>
+      <label>Instagram<input name="instagram" value="${esc(so.instagram || '')}"></label>
+      <label>TikTok<input name="tiktok" value="${esc(so.tiktok || '')}"></label>
+      <label>YouTube<input name="youtube" value="${esc(so.youtube || '')}"></label>
+      <button class="btn">সেভ করুন</button>
+    </form>`;
+}
+async function saveSite(ev){
+  ev.preventDefault();
+  const d = new FormData(ev.target);
+  const v = {name:d.get('name'), tagline:d.get('tagline'), hero:d.get('hero'), phone:d.get('phone'), delivery:+d.get('delivery'), color:d.get('color'),
+    social:{facebook:d.get('facebook') || '', instagram:d.get('instagram') || '', tiktok:d.get('tiktok') || '', youtube:d.get('youtube') || ''}};
+  try{ await db.collection('settings').doc('site').set(v, {merge: true}); toast('সেটিংস সেভ হয়েছে'); }
+  catch(e){ toast('সেভ ব্যর্থ: ' + e.message); }
+}
+async function uploadLogo(inp){
+  const f = inp.files[0]; if (!f) return;
+  try{ await db.collection('settings').doc('site').set({logo: await shrink(f)}, {merge: true}); toast('লোগো বসানো হয়েছে'); }
+  catch(e){ toast('লোগো সেভ ব্যর্থ: ' + e.message); }
+}
+async function removeLogo(){ await db.collection('settings').doc('site').set({logo: ''}, {merge: true}); toast('লোগো মোছা হয়েছে'); }
+
+// Access: owner approves admin / moderator roles
+function accessPanel(){
+  if (effRole() !== 'owner') return '<p class="muted">শুধু ওনার এটা দেখতে পারবে।</p>';
+  if (!users) return `<button class="btn" onclick="loadUsers()">ইউজার লিস্ট লোড করুন</button>`;
+  return `<p class="muted">রোল বদলাতে নিচের বাটনে চাপ দিন। ইউজাররা রিকোয়েস্ট করলে "চাওয়া" কলামে দেখাবে। পাসওয়ার্ড ভুলে গেলে ইউজার নিজে রিসেট করবে।</p>
+    <div style="overflow:auto"><table>
+      <tr><th>নাম</th><th>ইমেইল</th><th>বর্তমান রোল</th><th>চাওয়া</th><th>রোল দিন</th></tr>
+      ${users.map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${u.role}</td><td>${u.requestedRole || '-'}</td>
+        <td>${['customer','moderator','admin'].map(r => `<button class="btn small ${u.role === r ? '' : 'ghost'}" onclick="setRole('${u.id}','${r}')">${r}</button>`).join(' ')}</td></tr>`).join('')}
+    </table></div>`;
+}
+async function loadUsers(){
+  try{ const s = await db.collection('users').get(); users = s.docs.map(d => ({id:d.id, ...d.data()})); render(); }
+  catch(e){ toast('লোড ব্যর্থ: ' + e.message); }
+}
+async function setRole(uid, r){
+  try{ await db.collection('users').doc(uid).update({role: r, requestedRole: ''}); toast('রোল আপডেট হয়েছে'); await loadUsers(); }
+  catch(e){ toast('ব্যর্থ: ' + e.message); }
+}
+
+// ================= INIT =================
+applySettings();
+updateBadge();
+ownerRoute = location.hash === '#owner';
+go(ownerRoute ? 'admin' : 'shop');
+</script>
+</body>
+</html>
