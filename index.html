@@ -339,7 +339,7 @@ function renderAcc(){
   if (!me){
     root.innerHTML = `<div class="section" style="max-width:420px;margin:0 auto">
       <div class="tabs"><button class="btn small ${accTab === 'login' ? '' : 'ghost'}" onclick="accTab='login';render()">লগইন</button><button class="btn small ${accTab === 'signup' ? '' : 'ghost'}" onclick="accTab='signup';render()">নতুন অ্যাকাউন্ট</button></div>
-      ${accTab === 'login' ? `${loginForm()}<p class="muted"><a href="#" onclick="resetPw();return false">পাসওয়ার্ড ভুলে গেছেন?</a></p>`
+      ${accTab === 'login' ? `${loginForm()}`
         : `<form onsubmit="doSignup(event)"><label>নাম<input name="n" required></label><label>ইমেইল<input type="email" name="e" required></label><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input type="password" name="p" minlength="6" required></label><button class="btn" style="width:100%">অ্যাকাউন্ট খুলুন</button></form><p class="muted">অ্যাকাউন্ট খোলার পর ইমেইলে কনফার্মেশন লিংক যাবে।</p>`}
     </div>`;
     return;
@@ -370,7 +370,7 @@ function orderCard(o){
     ${o.status === 'cancelled' ? '<p class="muted">এই অর্ডারটি বাতিল করা হয়েছে।</p>' : ''}</div>`;
 }
 function loginForm(){
-  return `<form onsubmit="doLogin(event)"><label>ইমেইল<input type="email" name="e" required></label><label>পাসওয়ার্ড<input type="password" name="p" required></label><button class="btn" style="width:100%">লগইন</button></form>`;
+  return `<form onsubmit="doLogin(event)"><label>ইমেইল<input type="email" name="e" required></label><label>পাসওয়ার্ড<input type="password" name="p" required></label><button class="btn" style="width:100%">লগইন</button></form><p class="muted" style="margin-top:10px"><a href="#" onclick="resetPw();return false">পাসওয়ার্ড ভুলে গেছেন?</a></p>`;
 }
 async function doSignup(ev){
   ev.preventDefault();
@@ -390,8 +390,9 @@ async function doLogin(ev){
   try{
     const c = await auth.signInWithEmailAndPassword(d.get('e'), d.get('p'));
     if (!c.user.emailVerified){
+      await c.user.sendEmailVerification().catch(() => {});
       await auth.signOut();
-      return toast('আগে আপনার ইমেইল কনফার্ম করুন');
+      return toast('ইমেইল এখনো কনফার্ম হয়নি। নতুন কনফার্মেশন লিংক পাঠানো হয়েছে, ইনবক্স ও স্প্যাম দেখুন');
     }
     toast('লগইন সফল');
   }catch(e){ toast(msg(e)); }
