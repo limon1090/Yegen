@@ -126,7 +126,7 @@ const SOC = [
   ['youtube','YouTube','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="#fff"/>']
 ];
 function msg(e){
-  const m = {'auth/email-already-in-use':'এই ইমেইলে আগে অ্যাকাউন্ট খোলা হয়েছে','auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','auth/wrong-password':'ইমেইল বা পাসওয়ার্ড ভুল','auth/user-not-found':'ইমেইল বা পাসওয়ার্ড ভুল','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','auth/invalid-email':'ইমেইল ঠিক নেই','auth/invalid-verification-code':'কোডটি ভুল, আবার চেষ্টা করুন','auth/invalid-phone-number':'মোবাইল নম্বর ঠিক নেই','auth/missing-phone-number':'মোবাইল নম্বর লিখুন','auth/code-expired':'কোডের মেয়াদ শেষ, নতুন কোড নিন','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে, একটু পরে আবার চেষ্টা করুন'};
+  const m = {'auth/email-already-in-use':'এই ইমেইলে আগে অ্যাকাউন্ট খোলা হয়েছে','auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','auth/wrong-password':'ইমেইল বা পাসওয়ার্ড ভুল','auth/user-not-found':'ইমেইল বা পাসওয়ার্ড ভুল','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','auth/invalid-email':'ইমেইল ঠিক নেই','auth/invalid-verification-code':'কোডটি ভুল, আবার চেষ্টা করুন','auth/invalid-phone-number':'মোবাইল নম্বর ঠিক নেই','auth/missing-phone-number':'মোবাইল নম্বর লিখুন','auth/code-expired':'কোডের মেয়াদ শেষ, নতুন কোড নিন','auth/quota-exceeded':'SMS সীমা শেষ, কিছুক্ষণ পর চেষ্টা করুন','auth/operation-not-allowed':'Firebase-এ Phone sign-in চালু করা নেই','auth/captcha-check-failed':'reCAPTCHA যাচাই হয়নি, পেজ রিফ্রেশ করে আবার চেষ্টা করুন','auth/invalid-app-credential':'Firebase ডোমেইন বা কনফিগ ঠিক নেই','auth/too-many-requests-sms':'অনেকবার চেষ্টা হয়েছে, একটু পরে আবার চেষ্টা করুন','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে, একটু পরে আবার চেষ্টা করুন'};
   return m[e.code] || e.message;
 }
 function shrink(file){
@@ -492,7 +492,10 @@ async function sendOtp(ev){
   pendingProfile = {name: d.get('n') || '', email: d.get('e') || ''};
   try{
     try{ if (recv) recv.clear(); }catch(_){}
-    recv = new firebase.auth.RecaptchaVerifier('recaptcha', {size: 'invisible'});
+    recv = null;
+    const box = document.getElementById('recaptcha');
+    if (box) box.innerHTML = '';
+    recv = new firebase.auth.RecaptchaVerifier(box || 'recaptcha', {size: 'invisible'});
     confirmRes = await auth.signInWithPhoneNumber('+880' + n, recv);
     toast('কোড পাঠানো হয়েছে'); render();
   }catch(e){
