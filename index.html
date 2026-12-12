@@ -70,7 +70,7 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
     <button onclick="go('shop')">শপ</button>
     <button onclick="go('cart')">কার্ট <span class="badge" id="cart-count">0</span></button>
     <button onclick="go('acc')">আমার অ্যাকাউন্ট</button>
-    <button onclick="go('admin')">অ্যাডমিন</button>
+    <button id="lang-btn" onclick="toggleLang()">English</button>
   </nav>
 </header>
 
@@ -126,7 +126,7 @@ const SOC = [
   ['youtube','YouTube','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="#fff"/>']
 ];
 function msg(e){
-  const m = {'auth/email-already-in-use':'এই ইমেইলে আগে অ্যাকাউন্ট খোলা হয়েছে','auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','auth/wrong-password':'ইমেইল বা পাসওয়ার্ড ভুল','auth/user-not-found':'ইমেইল বা পাসওয়ার্ড ভুল','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','auth/invalid-email':'ইমেইল ঠিক নেই','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে, একটু পরে আবার চেষ্টা করুন'};
+  const m = {'auth/email-already-in-use':'এই ইমেইলে আগে অ্যাকাউন্ট খোলা হয়েছে','auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','auth/wrong-password':'ইমেইল বা পাসওয়ার্ড ভুল','auth/user-not-found':'ইমেইল বা পাসওয়ার্ড ভুল','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','auth/invalid-email':'ইমেইল ঠিক নেই','auth/invalid-verification-code':'কোডটি ভুল, আবার চেষ্টা করুন','auth/invalid-phone-number':'মোবাইল নম্বর ঠিক নেই','auth/missing-phone-number':'মোবাইল নম্বর লিখুন','auth/code-expired':'কোডের মেয়াদ শেষ, নতুন কোড নিন','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে, একটু পরে আবার চেষ্টা করুন'};
   return m[e.code] || e.message;
 }
 function shrink(file){
@@ -147,27 +147,132 @@ function shrink(file){
   });
 }
 let tt;
-function toast(m){ const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => t.style.display = 'none', 2600); }
+function toast(m){ if (LANG === 'en') m = trEN(m); const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => t.style.display = 'none', 2600); }
+
+// ================= LANGUAGE (Bangla / English) =================
+let LANG = localStorage.getItem('yg_lang') || 'bn';
+const EN_MAP = {
+"শপ":"Shop","কার্ট":"Cart","আমার অ্যাকাউন্ট":"My Account","অ্যাডমিন":"Admin","সাপোর্ট":"Support",
+"যোগাযোগ: ":"Contact: ","লিংক এখনো যোগ করা হয়নি":"link not added yet",
+"প্রিমিয়াম পাঞ্জাবি কালেকশন":"Premium Panjabi Collection",
+"উৎসব ও বিশেষ দিনের জন্য আপনার সেরা পাঞ্জাবি":"Your best panjabi for festivals and special days",
+"ফেব্রিক:":"Fabric:","স্টেজ:":"Stage:","সব":"All","ফেব্রিক":"Fabric","স্টেজ":"Stage",
+"কোনো প্রোডাক্ট নেই।":"No products yet.","স্টক শেষ":"Out of stock","বিস্তারিত ও অর্ডার":"Details & order",
+"অর্ডার করুন":"Order now","কার্টে যোগ করুন":"Add to cart","বন্ধ":"Close",
+"স্টকে আর নেই":"No more stock","কার্টে যোগ হয়েছে":"Added to cart",
+"অর্ডার করতে আগে আপনার অ্যাকাউন্টে লগইন করুন। এতে আপনি প্রোফাইলে অর্ডারের স্ট্যাটাস ও কনফার্মেশন মেসেজ পাবেন।":"Please log in first to order. You will see order status and confirmation in your profile.",
+"লগইন / অ্যাকাউন্ট খুলুন":"Log in / Create account",
+"অর্ডার সফলভাবে পাঠানো হয়েছে। অর্ডার নং:":"Order placed successfully. Order no:",
+"কনফার্ম হলে আপনার প্রোফাইলে জানানো হবে।":"You will be notified in your profile once confirmed.",
+"কার্ট খালি।":"Your cart is empty.","শপে যান":"Go to shop",
+"সাবটোটাল: ":"Subtotal: ","ডেলিভারি: ":"Delivery: ","মোট: ":"Total: ","মুছুন":"Remove",
+"অর্ডার তথ্য":"Order details","নাম":"Name","ফোন নম্বর":"Phone number","ঠিকানা":"Address",
+"পেমেন্ট পদ্ধতি":"Payment method","অর্ডার পাঠান":"Place order","ক্যাশ অন ডেলিভারি":"Cash on delivery",
+"বিকাশ":"bKash","নগদ":"Nagad","অর্ডার পাঠানো হয়েছে":"Order sent","কার্ট খালি":"Cart is empty",
+"আমার অর্ডার":"My orders","অ্যাডমিন প্যানেল খুলুন":"Open admin panel","অ্যাডমিন প্যানেল":"Admin panel",
+"অ্যাডমিন বা মডারেটর অ্যাক্সেস":"Admin or moderator access","রিকোয়েস্ট পাঠানো হয়েছে:":"Request sent:",
+"রিকোয়েস্ট পাঠানো হয়েছে":"Request sent","রিকোয়েস্ট পাঠান":"Send request",
+"অনুমোদন পেলে এখানেই প্যানেল দেখাবে।":"Panel will appear here once approved.",
+"এখনো কোনো অর্ডার নেই।":"No orders yet.","লগআউট":"Log out","লগআউট হয়েছে":"Logged out",
+"অর্ডার যাচাই চলছে, কনফার্ম হলে এখানে জানানো হবে।":"Order is being verified; you will be notified here once confirmed.",
+"আপনার অর্ডারটি কনফার্ম করা হয়েছে।":"Your order has been confirmed.",
+"পণ্য ডেলিভারি হয়েছে। ধন্যবাদ!":"Delivered. Thank you!",
+"এই অর্ডারটি বাতিল করা হয়েছে।":"This order was cancelled.",
+"এখনো কনফার্ম হয়নি। ইনবক্স বা স্প্যাম ফোল্ডারের লিংকে ক্লিক করুন।":"has not been confirmed yet. Click the link in your inbox or spam folder.",
+"আপনার ইমেইল (":"Your email (",
+"আবার পাঠান":"Resend","আবার পাঠানো হয়েছে":"Sent again",
+"নতুন কনফার্মেশন লিংক পাঠানো হয়েছে, ইনবক্স ও স্প্যাম দেখুন":"New confirmation link sent, check inbox and spam",
+"মোবাইল নম্বর":"Mobile number","নাম (নতুন হলে)":"Name (if new)","ইমেইল (ঐচ্ছিক)":"Email (optional)",
+"কোড পাঠান":"Send code","কোড পাঠানো হয়েছে":"Code sent","কোড":"Code",
+"নতুন নম্বর হলে এখানেই অ্যাকাউন্ট খুলে যাবে।":"New number? Your account will be created here.",
+"আপনার ফোনে ৬ ডিজিটের কোড পাঠানো হয়েছে।":"A 6-digit code was sent to your phone.",
+"ভেরিফাই করুন":"Verify","নম্বর বদলান":"Change number","লগইন":"Log in","লগইন সফল":"Logged in",
+"নতুন অ্যাকাউন্ট":"New account","পাসওয়ার্ড ভুলে গেছেন?":"Forgot password?","পাসওয়ার্ড":"Password",
+"ইমেইল":"Email","পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে":"Password reset link sent",
+"অ্যাকাউন্ট খোলার পর ইমেইলে কনফার্মেশন লিংক যাবে।":"A confirmation link will be sent to your email after sign-up.",
+"অ্যাডমিন লগইন":"Admin login","মডারেটর লগইন":"Moderator login","ওনার লগইন":"Owner login",
+"অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।":"Log in with the admin account.",
+"মডারেটর অ্যাকাউন্ট দিয়ে লগইন করুন।":"Log in with the moderator account.",
+"লগইন:":"Logged in as:","ওনার":"Owner","মডারেটর":"Moderator",
+"আপনার অ্যাডমিন অ্যাক্সেস নেই। অ্যাকাউন্ট পেজ থেকে রিকোয়েস্ট পাঠাতে পারেন।":"You do not have admin access. You can send a request from the account page.",
+"অর্ডার":"Orders","প্রোডাক্ট":"Products","ফেব্রিক ও স্টেজ":"Fabric & stage","সাইট সেটিংস":"Site settings",
+"অ্যাক্সেস":"Access","নতুন / পেন্ডিং":"New / pending","কনফার্মড":"Confirmed",
+"ডেলিভারড / বাতিল":"Delivered / cancelled","তারিখ":"Date","কাস্টমার":"Customer","আইটেম":"Items",
+"স্ট্যাটাস":"Status","অ্যাকশন":"Action","কনফার্ম":"Confirm","বাতিল":"Cancel","ডেলিভারড":"Delivered",
+"মেসেজ":"Message","পেন্ডিং":"Pending","স্ট্যাটাস আপডেট হয়েছে":"Status updated",
+"এই ক্যাটাগরিতে কোনো অর্ডার নেই।":"No orders in this category.",
+"প্রোডাক্ট এডিট":"Edit product","নতুন প্রোডাক্ট":"New product","দাম (৳)":"Price (৳)","স্টক":"Stock",
+"রং":"Colour","বিবরণ":"Description","ছবি":"Image",
+"ছবি (নতুন ছবি দিলে পুরনোটা বদলাবে)":"Image (a new upload replaces the old)",
+"আপডেট":"Update","যোগ করুন":"Add","এডিট":"Edit","উদাহরণ প্রোডাক্ট যোগ করুন":"Add sample products",
+"প্রোডাক্ট সেভ হয়েছে":"Product saved","প্রোডাক্ট মুছে ফেলা হয়েছে":"Product deleted",
+"উদাহরণ প্রোডাক্ট যোগ হয়েছে":"Sample products added","সেভ":"Save","সেভ হয়েছে":"Saved",
+"কমা (,) দিয়ে আলাদা করুন।":"Separate with commas.","লোগো":"Logo","কোনো লোগো নেই":"No logo",
+"লোগো বসানো হয়েছে":"Logo uploaded","লোগো মোছা হয়েছে":"Logo removed",
+"সাইটের নাম":"Site name","ট্যাগলাইন":"Tagline","হিরো টেক্সট":"Hero text",
+"ডেলিভারি চার্জ (৳)":"Delivery fee (৳)","থিম কালার":"Theme colour",
+"সোশ্যাল মিডিয়া লিংক":"Social media links","সেটিংস সেভ হয়েছে":"Settings saved","সেভ করুন":"Save settings",
+"শুধু ওনার এটা দেখতে পারবে।":"Only the owner can view this.",
+"শুধু ওনার এটা বদলাতে পারবে।":"Only the owner can change this.",
+"ইউজার লিস্ট লোড করুন":"Load user list","বর্তমান রোল":"Current role","চাওয়া":"Requested",
+"রোল দিন":"Assign role","রোল আপডেট হয়েছে":"Role updated",
+"কমপক্ষে একটা লিখুন":"Enter at least one","আপনি ওনার, আপনার সব অ্যাক্সেস আছে।":"You are the owner with full access."
+};
+const EN_PHRASES = Object.keys(EN_MAP).filter(k => k.includes(' ')).sort((a, b) => b.length - a.length);
+function trEN(s){
+  const k = s.trim();
+  if (EN_MAP[k] !== undefined) return s.replace(k, EN_MAP[k]);
+  let out = s;
+  for (const b of EN_PHRASES) if (out.includes(b)) out = out.split(b).join(EN_MAP[b]);
+  return out;
+}
+function applyLang(){
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'bn';
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())){
+    const p = n.parentNode;
+    if (!p || p.id === 'lang-btn' || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) continue;
+    if (n._bn === undefined) n._bn = n.nodeValue;
+    const v = LANG === 'en' ? trEN(n._bn) : n._bn;
+    if (n.nodeValue !== v) n.nodeValue = v;
+  }
+  document.querySelectorAll('[placeholder]').forEach(el => {
+    if (el._bp === undefined) el._bp = el.placeholder;
+    const v = LANG === 'en' ? trEN(el._bp) : el._bp;
+    if (el.placeholder !== v) el.placeholder = v;
+  });
+  const lb = document.getElementById('lang-btn');
+  const label = LANG === 'en' ? 'বাংলা' : 'English';
+  if (lb && lb.textContent !== label) lb.textContent = label;
+}
+function toggleLang(){
+  LANG = LANG === 'en' ? 'bn' : 'en';
+  localStorage.setItem('yg_lang', LANG);
+  applyLang();
+}
+new MutationObserver(() => applyLang()).observe(document.body, {childList: true, subtree: true});
 
 // ================= STATE =================
 let S = {...DS};
 let P = [], O = [], users = null;
 let C = JSON.parse(localStorage.getItem('yg_cart') || '[]');
 let me = null, prof = null, unsubO = null;
-let view = 'shop', loginRole = 'admin', ownerRoute = false;
+let view = 'shop', loginRole = 'admin', ownerRoute = false, adminRoute = false;
 let adminTab = 'orders', accTab = 'login', editId = null, fF = '', fT = '', lastNo = null;
 
+function isVerified(u){ return !!u && (!!u.phoneNumber || !!u.emailVerified); }
 function effRole(){
-  if (!me || !me.emailVerified) return '';
+  if (!isVerified(me)) return '';
   if (me.email === OWNER_EMAIL) return 'owner';
   return (prof && prof.role) || 'customer';
 }
 const isStaff = r => ['owner','admin','moderator'].includes(r);
 
 // ================= REALTIME DATA =================
-db.collection('products').onSnapshot(s => { P = s.docs.map(d => ({id:d.id, ...d.data()})); render(); }, e => toast('প্রোডাক্ট লোড ব্যর্থ: ' + e.message));
-db.collection('settings').doc('site').onSnapshot(d => { if (d.exists) S = {...S, ...d.data()}; applySettings(); render(); });
-db.collection('settings').doc('cats').onSnapshot(d => { if (d.exists) S = {...S, ...d.data()}; render(); });
+db.collection('products').onSnapshot(s => { P = s.docs.map(d => ({id:d.id, ...d.data()})); renderShop(); }, e => toast('প্রোডাক্ট লোড ব্যর্থ: ' + e.message));
+db.collection('settings').doc('site').onSnapshot(d => { if (d.exists) S = {...S, ...d.data()}; applySettings(); renderShop(); });
+db.collection('settings').doc('cats').onSnapshot(d => { if (d.exists) S = {...S, ...d.data()}; renderShop(); });
 
 function subscribeOrders(){
   if (unsubO){ unsubO(); unsubO = null; }
@@ -181,7 +286,7 @@ function subscribeOrders(){
 }
 auth.onAuthStateChanged(async u => {
   me = u; prof = null;
-  if (u && u.emailVerified){
+  if (isVerified(u)){
     const d = await db.collection('users').doc(u.uid).get();
     prof = d.exists ? d.data() : {role:'customer', name: u.displayName || ''};
   }
@@ -276,7 +381,7 @@ function chg(id, d){
 }
 function renderCart(){
   const box = $('#cart-body');
-  if (!me || !me.emailVerified){
+  if (!isVerified(me)){
     box.innerHTML = `<div class="section" style="max-width:480px;margin:0 auto"><p>অর্ডার করতে আগে আপনার অ্যাকাউন্টে লগইন করুন। এতে আপনি প্রোফাইলে অর্ডারের স্ট্যাটাস ও কনফার্মেশন মেসেজ পাবেন।</p><button class="btn" onclick="go('acc')">লগইন / অ্যাকাউন্ট খুলুন</button></div>`;
     return;
   }
@@ -335,6 +440,10 @@ async function placeOrder(ev){
 
 // ---------- ACCOUNT (customer profile) ----------
 function renderAcc(){
+  if (!me){ $('#acc-body').innerHTML = `<div class="section" style="max-width:420px;margin:0 auto">${phoneForm()}</div>`; return; }
+  renderAccIn();
+}
+function renderAccIn(){
   const root = $('#acc-body');
   if (!me){
     root.innerHTML = `<div class="section" style="max-width:420px;margin:0 auto">
@@ -344,7 +453,7 @@ function renderAcc(){
     </div>`;
     return;
   }
-  if (!me.emailVerified){
+  if (!isVerified(me)){
     root.innerHTML = `<div class="section" style="max-width:420px;margin:0 auto"><p>আপনার ইমেইল (${esc(me.email)}) এখনো কনফার্ম হয়নি। ইনবক্স বা স্প্যাম ফোল্ডারের লিংকে ক্লিক করুন।</p><div class="row"><button class="btn" onclick="resendVerify()">আবার পাঠান</button><button class="btn ghost" onclick="logout()">লগআউট</button></div></div>`;
     return;
   }
@@ -352,13 +461,10 @@ function renderAcc(){
   const mine = O.filter(o => o.uid === me.uid);
   root.innerHTML = `
     <div class="section"><div class="row" style="justify-content:space-between">
-      <div><b>${esc(prof?.name || me.displayName || '')}</b><div class="muted">${esc(me.email)}</div></div>
+      <div><b>${esc(prof?.name || me.displayName || '')}</b><div class="muted">${esc(me.email || me.phoneNumber || '')}</div></div>
       <button class="btn ghost small" onclick="logout()">লগআউট</button>
     </div></div>
-    ${isStaff(r) ? `<div class="section"><button class="btn" onclick="go('admin')">অ্যাডমিন প্যানেল খুলুন</button></div>` :
-      `<div class="section"><h3 style="margin-top:0">অ্যাডমিন বা মডারেটর অ্যাক্সেস</h3>${prof?.requestedRole
-        ? `<p class="muted">রিকোয়েস্ট পাঠানো হয়েছে: ${esc(prof.requestedRole)}। অনুমোদন পেলে এখানেই প্যানেল দেখাবে।</p>`
-        : `<div class="row"><select id="rq"><option value="moderator">মডারেটর</option><option value="admin">অ্যাডমিন</option></select><button class="btn small" onclick="reqAccess()">রিকোয়েস্ট পাঠান</button></div>`}</div>`}
+    ${isStaff(r) ? `<div class="section"><button class="btn" onclick="go('admin')">অ্যাডমিন প্যানেল খুলুন</button></div>` : ''}
     <h3>আমার অর্ডার</h3>
     ${mine.length ? mine.map(orderCard).join('') : '<p class="muted">এখনো কোনো অর্ডার নেই।</p>'}`;
 }
@@ -369,8 +475,45 @@ function orderCard(o){
     ${o.status === 'pending' ? '<p class="muted">অর্ডার যাচাই চলছে, কনফার্ম হলে এখানে জানানো হবে।</p>' : ''}
     ${o.status === 'cancelled' ? '<p class="muted">এই অর্ডারটি বাতিল করা হয়েছে।</p>' : ''}</div>`;
 }
-function loginForm(){
+function emailLoginForm(){
   return `<form onsubmit="doLogin(event)"><label>ইমেইল<input type="email" name="e" required></label><label>পাসওয়ার্ড<input type="password" name="p" required></label><button class="btn" style="width:100%">লগইন</button></form><p class="muted" style="margin-top:10px"><a href="#" onclick="resetPw();return false">পাসওয়ার্ড ভুলে গেছেন?</a></p>`;
+}
+let confirmRes = null, recv = null, pendingProfile = {name:'', email:''};
+function loginForm(){ return ownerRoute ? emailLoginForm() : phoneForm(); }
+function phoneForm(){
+  if (confirmRes) return `<form onsubmit="confirmOtp(event)"><p class="muted">আপনার ফোনে ৬ ডিজিটের কোড পাঠানো হয়েছে।</p><label>কোড<input name="code" inputmode="numeric" required></label><button class="btn" style="width:100%">ভেরিফাই করুন</button></form><p class="muted"><a href="#" onclick="confirmRes=null;render();return false">নম্বর বদলান</a></p>`;
+  return `<form onsubmit="sendOtp(event)"><label>মোবাইল নম্বর<input type="tel" name="ph" placeholder="01XXXXXXXXX" required></label><label>নাম (নতুন হলে)<input name="n"></label><label>ইমেইল (ঐচ্ছিক)<input type="email" name="e"></label><div id="recaptcha"></div><button class="btn" style="width:100%">কোড পাঠান</button></form><p class="muted">নতুন নম্বর হলে এখানেই অ্যাকাউন্ট খুলে যাবে।</p>`;
+}
+async function sendOtp(ev){
+  ev.preventDefault();
+  const d = new FormData(ev.target);
+  const n = String(d.get('ph') || '').replace(/\D/g, '').replace(/^880/, '').replace(/^0/, '');
+  if (n.length < 10) return toast('সঠিক মোবাইল নম্বর দিন');
+  pendingProfile = {name: d.get('n') || '', email: d.get('e') || ''};
+  try{
+    try{ if (recv) recv.clear(); }catch(_){}
+    recv = new firebase.auth.RecaptchaVerifier('recaptcha', {size: 'invisible'});
+    confirmRes = await auth.signInWithPhoneNumber('+880' + n, recv);
+    toast('কোড পাঠানো হয়েছে'); render();
+  }catch(e){
+    toast(msg(e));
+    try{ if (recv) recv.clear(); }catch(_){}
+    recv = null;
+  }
+}
+async function confirmOtp(ev){
+  ev.preventDefault();
+  const code = new FormData(ev.target).get('code');
+  try{
+    const c = await confirmRes.confirm(code);
+    const ref = db.collection('users').doc(c.user.uid);
+    if (!(await ref.get()).exists){
+      await ref.set({name: pendingProfile.name, email: pendingProfile.email, phone: c.user.phoneNumber, role: 'customer', requestedRole: '', createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+    }
+    if (pendingProfile.name) await c.user.updateProfile({displayName: pendingProfile.name});
+    prof = (await ref.get()).data();
+    confirmRes = null; toast('লগইন সফল'); render();
+  }catch(e){ toast(msg(e)); }
 }
 async function doSignup(ev){
   ev.preventDefault();
@@ -421,7 +564,7 @@ async function reqAccess(){
 const PERMS = {owner:['orders','products','cats','site','access'], admin:['orders','products','cats'], moderator:['orders']};
 function renderAdmin(){
   const root = $('#admin-body');
-  if (!me || !me.emailVerified){ root.innerHTML = loginBox(); return; }
+  if (!isVerified(me)){ root.innerHTML = loginBox(); return; }
   const r = effRole();
   if (!PERMS[r]){
     root.innerHTML = `<div class="section" style="max-width:480px;margin:0 auto"><p>আপনার অ্যাডমিন অ্যাক্সেস নেই। অ্যাকাউন্ট পেজ থেকে রিকোয়েস্ট পাঠাতে পারেন।</p><div class="row"><button class="btn" onclick="go('acc')">অ্যাকাউন্ট</button><button class="btn ghost" onclick="logout()">লগআউট</button></div></div>`;
@@ -434,7 +577,7 @@ function renderAdmin(){
   const pending = O.filter(o => o.status === 'pending').length;
   root.innerHTML = `
     <div class="row" style="justify-content:space-between;margin-bottom:12px">
-      <div class="muted">লগইন: <b>${esc(me.email)}</b> (${({owner:'ওনার', admin:'অ্যাডমিন', moderator:'মডারেটর'})[r]})</div>
+      <div class="muted">লগইন: <b>${esc(me.email || me.phoneNumber || '')}</b> (${({owner:'ওনার', admin:'অ্যাডমিন', moderator:'মডারেটর'})[r]})</div>
       <button class="btn ghost small" onclick="logout()">লগআউট</button>
     </div>
     <div class="tabs">${allowed.map(k => `<button class="btn small ${adminTab === k ? '' : 'ghost'}" onclick="adminTab='${k}';render()">${LAB[k]}${k === 'orders' && pending ? ` <span class="badge">${pending}</span>` : ''}</button>`).join('')}</div>
@@ -637,7 +780,8 @@ async function setRole(uid, r){
 applySettings();
 updateBadge();
 ownerRoute = location.hash === '#owner';
-go(ownerRoute ? 'admin' : 'shop');
+adminRoute = location.hash === '#admin' || ownerRoute;
+go(adminRoute ? 'admin' : 'shop');
 </script>
 </body>
 </html>
