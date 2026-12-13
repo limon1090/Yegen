@@ -412,9 +412,9 @@ function renderCart(){
     </div>
     <form class="section" onsubmit="placeOrder(event)">
       <h3 style="margin-top:0">অর্ডার তথ্য</h3>
-      <label>নাম<input name="name" required></label>
-      <label>ফোন নম্বর<input name="phone" required></label>
-      <label>ঠিকানা<textarea name="address" rows="2" required></textarea></label>
+      <label>নাম<input name="name" value="${esc(prof?.name || '')}" required></label>
+      <label>ফোন নম্বর<input name="phone" value="${esc(prof?.phone || '')}" required></label>
+      <label>ঠিকানা<textarea name="address" rows="2" required>${esc(prof?.addresses?.present?.line || '')}</textarea></label>
       <label>পেমেন্ট পদ্ধতি<select name="pay"><option>ক্যাশ অন ডেলিভারি</option><option>বিকাশ</option><option>নগদ</option></select></label>
       <button class="btn" style="width:100%">অর্ডার পাঠান</button>
     </form>`;
@@ -459,7 +459,7 @@ function renderAccIn(){
   }
   const r = effRole();
   const mine = O.filter(o => o.uid === me.uid);
-  root.innerHTML = `
+  root.innerHTML = profileHTML() + `
     <div class="section"><div class="row" style="justify-content:space-between">
       <div><b>${esc(prof?.name || me.displayName || '')}</b><div class="muted">${esc(me.email || me.phoneNumber || '')}</div></div>
       <button class="btn ghost small" onclick="logout()">লগআউট</button>
@@ -467,6 +467,68 @@ function renderAccIn(){
     ${isStaff(r) ? `<div class="section"><button class="btn" onclick="go('admin')">অ্যাডমিন প্যানেল খুলুন</button></div>` : ''}
     <h3>আমার অর্ডার</h3>
     ${mine.length ? mine.map(orderCard).join('') : '<p class="muted">এখনো কোনো অর্ডার নেই।</p>'}`;
+}
+function addrBlock(key, label, a){
+  a = a || {};
+  return `<form class="section" onsubmit="saveAddr(event,'${key}')"><h3 style="margin-top:0">${label}</h3>
+    <label>বিভাগ / জেলা<input name="city" value="${esc(a.city || '')}"></label>
+    <label>পূর্ণ ঠিকানা<textarea name="line" rows="2">${esc(a.line || '')}</textarea></label>
+    <label>যোগাযোগের নম্বর<input name="ph" value="${esc(a.ph || '')}"></label>
+    <button class="btn small">ঠিকানা সেভ</button></form>`;
+}
+function profileHTML(){
+  const p = prof || {}; const ad = p.addresses || {};
+  const initial = esc((p.name || me.email || 'U').charAt(0));
+  const pic = p.photo ? `<img src="${p.photo}" style="width:100%;height:100%;object-fit:cover" alt="">` : initial;
+  const loc = p.location ? `<a href="https://maps.google.com/?q=${p.location.lat},${p.location.lng}" target="_blank" rel="noopener">ম্যাপে দেখুন</a>` : 'লোকেশন সেট করা নেই';
+  return `<div class="section"><div class="row" style="gap:16px">
+      <div style="width:84px;height:84px;border-radius:50%;background:var(--cream);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:700;font-size:28px">${pic}</div>
+      <div style="flex:1;min-width:180px"><b>${esc(p.name || '')}</b><div class="muted">${esc(me.email || '')} ${esc(p.phone || '')}</div>
+      <label style="margin:8px 0 0">প্রোফাইল ছবি<input type="file" accept="image/*" onchange="uploadPhoto(this)"></label></div></div></div>
+    <form class="section" onsubmit="saveProfile(event)"><h3 style="margin-top:0">প্রোফাইল</h3>
+      <label>নাম<input name="name" value="${esc(p.name || '')}" required></label>
+      <label>ইমেইল<input type="email" name="email" value="${esc(p.email || me.email || '')}"></label>
+      <label>মোবাইল নম্বর<input name="phone" value="${esc(p.phone || '')}"></label>
+      <button class="btn small">প্রোফাইল সেভ</button></form>
+    ${addrBlock('present', 'বর্তমান ঠিকানা', ad.present)}
+    ${addrBlock('permanent', 'স্থায়ী ঠিকানা', ad.permanent)}
+    <div class="section"><h3 style="margin-top:0">আমার লোকেশন</h3><p class="muted">${loc}</p>
+      <button class="btn small" onclick="setLocation()">বর্তমান লোকেশন সেট করুন</button></div>`;
+}
+async function saveProfile(ev){
+  ev.preventDefault();
+  const d = new FormData(ev.target);
+  const v = {name: d.get('name'), email: d.get('email'), phone: d.get('phone')};
+  try{ await db.collection('users').doc(me.uid).update(v); prof = {...prof, ...v}; toast('প্রোফাইল সেভ হয়েছে'); render(); }
+  catch(e){ toast(msg(e)); }
+}
+async function saveAddr(ev, key){
+  ev.preventDefault();
+  const d = new FormData(ev.target);
+  const v = {city: d.get('city'), line: d.get('line'), ph: d.get('ph')};
+  try{
+    await db.collection('users').doc(me.uid).update({['addresses.' + key]: v});
+    prof = {...prof, addresses: {...((prof && prof.addresses) || {}), [key]: v}};
+    toast('ঠিকানা সেভ হয়েছে');
+  }catch(e){ toast(msg(e)); }
+}
+async function uploadPhoto(inp){
+  const f = inp.files[0]; if (!f) return;
+  try{
+    const img = await shrink(f);
+    await db.collection('users').doc(me.uid).update({photo: img});
+    prof = {...prof, photo: img}; toast('ছবি সেভ হয়েছে'); render();
+  }catch(e){ toast(msg(e)); }
+}
+function setLocation(){
+  if (!navigator.geolocation) return toast('এই ব্রাউজারে লোকেশন সুবিধা নেই');
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const loc = {lat: Number(pos.coords.latitude.toFixed(6)), lng: Number(pos.coords.longitude.toFixed(6)), at: Date.now()};
+    try{
+      await db.collection('users').doc(me.uid).update({location: loc});
+      prof = {...prof, location: loc}; toast('লোকেশন সেভ হয়েছে'); render();
+    }catch(e){ toast(msg(e)); }
+  }, () => toast('লোকেশন অনুমতি দেওয়া হয়নি'), {enableHighAccuracy: true});
 }
 function orderCard(o){
   return `<div class="section"><b>${o.no}</b> · ${taka(o.total)} <span class="tag ${o.status}">${STAT[o.status]}</span>
