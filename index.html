@@ -286,10 +286,7 @@ function subscribeOrders(){
 }
 auth.onAuthStateChanged(async u => {
   me = u; prof = null;
-  if (isVerified(u)){
-    const d = await db.collection('users').doc(u.uid).get();
-    prof = d.exists ? d.data() : {role:'customer', name: u.displayName || ''};
-  }
+  if (isVerified(u)) await ensureUser(u);
   subscribeOrders(); render();
 });
 
