@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yūgen | Panjabi</title>
-<meta name="description" content="Yūgen, a panjabi collection from Bangladesh. Browse fabrics and styles, order online with cash on delivery, bKash or Nagad, and track your order.">
+<title>Royal Flow | Panjabi</title>
+<meta name="description" content="Royal Flow, a panjabi collection from Bangladesh. Browse fabrics and styles, order online with cash on delivery, bKash or Nagad, and track your order.">
 <meta name="theme-color" content="#6B8F7A">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%236B8F7A'/><path d='M9 11h5l6 9 6-9h5l-8 12v9h-6v-9z' fill='%23F1EBDA'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
@@ -62,6 +62,20 @@ html,body{max-width:100%;overflow-x:hidden}
 img,video{max-width:100%;height:auto}
 .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;font-size:20px;padding:4px 12px;cursor:pointer;color:var(--dark)}
 .not-found{text-align:center;padding:60px 16px}
+.hscroll{display:flex;gap:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.hscroll>*{flex:0 0 auto;scroll-snap-align:start}
+.hscroll .card{width:200px}
+.cat{width:140px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:center}
+.cat-img{height:150px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--green);font-weight:700}
+.cat-name{padding:10px 6px;font-weight:600;font-size:14px}
+.sec-title{font-size:20px;margin:20px 0 10px;font-weight:700}
+body{padding-bottom:70px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:45;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabbar button,.tabbar a{background:none;border:none;color:var(--dark);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;cursor:pointer;min-height:48px;min-width:56px;position:relative;padding:2px}
+.tabbar span{font-size:20px;line-height:1}
+.tb-badge{position:absolute;top:0;right:6px;background:var(--green);color:#fff;border-radius:99px;font-size:11px;padding:0 5px;min-width:18px;text-align:center}
+.wa{bottom:84px!important}
+
 @media(max-width:700px){
   .menu-btn{display:block}
   header nav{display:none;width:100%;flex-direction:column}
@@ -74,8 +88,8 @@ img,video{max-width:100%;height:auto}
 <body>
 
 <header>
-  <div class="logo" role="link" tabindex="0" aria-label="Yūgen home" onclick="go('shop')" onkeydown="if(event.key==='Enter')go('shop')">
-    <img id="logo-img" class="hidden" alt="Yūgen logo" style="height:40px;width:auto;border-radius:8px">
+  <div class="logo" role="link" tabindex="0" aria-label="Royal Flow home" onclick="go('shop')" onkeydown="if(event.key==='Enter')go('shop')">
+    <img id="logo-img" class="hidden" alt="Royal Flow logo" style="height:40px;width:auto;border-radius:8px">
     <svg id="logo-svg" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#6B8F7A"/><path d="M9 11h5l6 9 6-9h5l-8 12v9h-6v-9z" fill="#F1EBDA"/></svg>
     <span id="logo-name"></span>
   </div>
@@ -90,7 +104,13 @@ img,video{max-width:100%;height:auto}
 
 <section id="v-shop" class="view">
   <div class="hero"><h1 id="hero-title"></h1><p id="hero-text"></p></div>
-  <main><div id="filters"></div><div class="grid" id="grid"></div></main>
+  <main>
+    <h2 class="sec-title" id="top-cats-title">টপ ক্যাটাগরি</h2>
+    <div class="hscroll" id="cats"></div>
+    <div id="filters"></div>
+    <h2 class="sec-title" id="products">নতুন প্রোডাক্ট</h2>
+    <div class="hscroll" id="grid"></div>
+  </main>
 </section>
 <section id="v-cart" class="view hidden"><main><div id="cart-body"></div></main></section>
 <section id="v-acc" class="view hidden"><main><div id="acc-body"></div></main></section>
@@ -100,10 +120,17 @@ img,video{max-width:100%;height:auto}
 <a class="wa" href="https://wa.me/8801855644113" target="_blank" rel="noopener">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg>সাপোর্ট
 </a>
+<nav class="tabbar" aria-label="নিচের মেনু">
+  <button onclick="go('shop')"><span>⌂</span>হোম</button>
+  <button onclick="document.getElementById('top-cats-title').scrollIntoView({behavior:'smooth'})"><span>▦</span>ক্যাটাগরি</button>
+  <button onclick="go('cart')"><span>🛒</span>কার্ট<b class="tb-badge" id="tb-cart">0</b></button>
+  <a id="tab-call" href="tel:+8801855644113"><span>✆</span>কল</a>
+  <button onclick="go('acc')"><span>👤</span>লগইন</button>
+</nav>
 <div class="modal" id="pm" onclick="if(event.target===this)closePM()"></div>
 <section id="v-notfound" class="view hidden"><main class="not-found"><h1>404</h1><p>পেজটি পাওয়া যায়নি।</p><button class="btn" onclick="go('shop')">শপে ফিরুন</button></main></section>
 <section id="v-legal" class="view hidden"><main><div id="legal-body"></div></main></section>
-<div id="cookie" class="hidden" style="position:fixed;left:0;right:0;bottom:0;background:#2F3E36;color:#fff;padding:12px 16px;z-index:70;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px;font-size:14px">আমরা শুধু লগইন, কার্ট ও ভাষা মনে রাখতে দরকারি স্টোরেজ ব্যবহার করি। বিজ্ঞাপন বা ট্র্যাকিং কুকি নেই। <a href="#" onclick="openLegal('privacy');return false" style="color:#F1EBDA">গোপনীয়তা নীতি</a></span><button class="btn" onclick="acceptCookies()">ঠিক আছে</button></div>
+<div id="cookie" class="hidden" style="position:fixed;left:0;right:0;bottom:64px;background:#2F3E36;color:#fff;padding:12px 16px;z-index:70;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px;font-size:14px">আমরা শুধু লগইন, কার্ট ও ভাষা মনে রাখতে দরকারি স্টোরেজ ব্যবহার করি। বিজ্ঞাপন বা ট্র্যাকিং কুকি নেই। <a href="#" onclick="openLegal('privacy');return false" style="color:#F1EBDA">গোপনীয়তা নীতি</a></span><button class="btn" onclick="acceptCookies()">ঠিক আছে</button></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
@@ -130,7 +157,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const taka = n => '৳ ' + Number(n).toLocaleString('en-US');
 const normPhone = p => String(p || '').replace(/\D/g, '').replace(/^88/, '');
 const STAT = {pending:'পেন্ডিং', confirmed:'কনফার্মড', delivered:'ডেলিভারড', cancelled:'বাতিল'};
-const DS = {name:'Yūgen', tagline:'প্রিমিয়াম পাঞ্জাবি কালেকশন', hero:'উৎসব ও বিশেষ দিনের জন্য আপনার সেরা পাঞ্জাবি', phone:'01855644113', color:'#6B8F7A', delivery:80, fabrics:['সুতি','কটন','লিনেন','সিল্ক','স্টিচ'], tiers:['লাক্সারি','মিডিয়াম','বেসিক'], social:{facebook:'',instagram:'',tiktok:'',youtube:''}, logo:''};
+const DS = {name:'Royal Flow', tagline:'প্রিমিয়াম পাঞ্জাবি কালেকশন', hero:'উৎসব ও বিশেষ দিনের জন্য আপনার সেরা পাঞ্জাবি', phone:'01855644113', color:'#6B8F7A', delivery:80, fabrics:['সুতি','কটন','লিনেন','সিল্ক','স্টিচ'], tiers:['লাক্সারি','মিডিয়াম','বেসিক'], social:{facebook:'',instagram:'',tiktok:'',youtube:''}, logo:''};
 const SAMPLE = [
   {code:'74', name:'Classic White Panjabi', price:2500, stock:10, fabric:'সুতি', tier:'মিডিয়াম', color:'সাদা', desc:'কালো-সাদা এমব্রয়ডারি কলার ও প্ল্যাকেটসহ প্রিমিয়াম পাঞ্জাবি।', image:''},
   {code:'76', name:'Maroon Embroidered Panjabi', price:2600, stock:10, fabric:'কটন', tier:'মিডিয়াম', color:'মেরুন', desc:'মেরুন রঙের পাঞ্জাবি, সাদা-মেরুন এমব্রয়ডারি কলার।', image:''},
@@ -233,7 +260,7 @@ const EN_MAP = {
 "শুধু ওনার এটা বদলাতে পারবে।":"Only the owner can change this.",
 "ইউজার লিস্ট লোড করুন":"Load user list","বর্তমান রোল":"Current role","চাওয়া":"Requested",
 "রোল দিন":"Assign role","রোল আপডেট হয়েছে":"Role updated",
-"কমপক্ষে একটা লিখুন":"Enter at least one","আপনি ওনার, আপনার সব অ্যাক্সেস আছে।":"You are the owner with full access."
+"কমপক্ষে একটা লিখুন":"Enter at least one","টপ ক্যাটাগরি":"Top Categories","নতুন প্রোডাক্ট":"New Products","হোম":"Home","ক্যাটাগরি":"Category","কল":"Call","ক্যাটাগরি (হোমপেজের কার্ড)":"Categories (home cards)","আপনি ওনার, আপনার সব অ্যাক্সেস আছে।":"You are the owner with full access."
 };
 const EN_PHRASES = Object.keys(EN_MAP).filter(k => k.includes(' ')).sort((a, b) => b.length - a.length);
 function trEN(s){
@@ -344,6 +371,14 @@ function mailLink(e){
   if (!/@/.test(e || '')) return esc(e);
   return '<a href="mailto:' + esc(e) + '" style="color:inherit">' + esc(e) + '</a>';
 }
+const CATS_DEF = ['Panjabi','T-Shirt','Polo T-Shirt','Drop Shoulder','Hoodie','Shirt','ফুড আইটেম','অন্যান্য'];
+function catList(){ return (S.categories && S.categories.length) ? S.categories : CATS_DEF; }
+function setCat(i){
+  const c = catList()[i];
+  fC = fC === c ? '' : c;
+  render();
+  document.getElementById('products').scrollIntoView({behavior: 'smooth'});
+}
 function toggleMenu(btn){
   const o = document.querySelector('header nav').classList.toggle('open');
   btn.setAttribute('aria-expanded', o);
@@ -355,7 +390,7 @@ let P = [], O = [], users = null;
 let C = JSON.parse(localStorage.getItem('yg_cart') || '[]');
 let me = null, prof = null, unsubO = null;
 let view = 'shop', loginRole = 'admin', ownerRoute = false, adminRoute = false;
-let adminTab = 'orders', accTab = 'login', editId = null, fF = '', fT = '', lastNo = null;
+let adminTab = 'orders', accTab = 'login', editId = null, fF = '', fT = '', fC = '', lastNo = null;
 
 function isVerified(u){ return !!u && (!!u.phoneNumber || !!u.emailVerified); }
 function effRole(){
@@ -401,7 +436,7 @@ function go(v){
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('hidden', x.id !== 'v-' + v));
   render(); window.scrollTo(0, 0);
 }
-function updateBadge(){ $('#cart-count').textContent = C.reduce((s, l) => s + l.qty, 0); }
+function updateBadge(){ const n = C.reduce((s, l) => s + l.qty, 0); $('#cart-count').textContent = n; $('#tb-cart').textContent = n; }
 function saveCart(){ localStorage.setItem('yg_cart', JSON.stringify(C)); updateBadge(); }
 function applySettings(){
   document.documentElement.style.setProperty('--green', S.color);
@@ -410,6 +445,7 @@ function applySettings(){
   $('#logo-img').src = S.logo || '';
   $('#logo-img').classList.toggle('hidden', !S.logo);
   $('#logo-svg').classList.toggle('hidden', !!S.logo);
+  $('#tab-call').href = 'tel:+880' + normPhone(S.phone).replace(/^0/, '');
   $('#hero-title').textContent = S.tagline;
   $('#hero-text').textContent = S.hero;
   $('#footer').innerHTML = '<div style="margin-bottom:6px">' + legalLinks() + '</div>' + bizLine() + esc(S.name) + ' · যোগাযোগ: ' + telLink(S.phone) + '<div class="soc-row">' + SOC.map(([k, l, ico]) => `<a class="soc" title="${l}" href="${esc((S.social || {})[k] || '#')}" target="_blank" rel="noopener" onclick="if(!(S.social||{})['${k}']){event.preventDefault();toast('${l} লিংক এখনো যোগ করা হয়নি')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">${ico}</svg></a>`).join('') + '</div>';
@@ -422,10 +458,11 @@ function chips(list, cur, key){
 }
 function renderShop(){
   $('#filters').innerHTML = `<div class="tabs"><span class="muted">ফেব্রিক:</span>${chips(S.fabrics, fF, 'fF')}</div><div class="tabs"><span class="muted">স্টেজ:</span>${chips(S.tiers, fT, 'fT')}</div>`;
-  const list = P.filter(p => (!fF || p.fabric === fF) && (!fT || p.tier === fT));
+  $('#cats').innerHTML = catList().map((c, i) => `<div class="cat" onclick="setCat(${i})"><div class="cat-img">${esc(c.charAt(0))}</div><div class="cat-name">${esc(c)}${fC === c ? ' ✓' : ''}</div></div>`).join('');
+  const list = P.filter(p => (!fC || p.category === fC) && (!fF || p.fabric === fF) && (!fT || p.tier === fT));
   $('#grid').innerHTML = list.map(p => `
     <div class="card">
-      <div class="thumb">${p.image ? `<img loading="lazy" decoding="async" src="${p.image}" alt="${esc(p.name)} - Yūgen panjabi">` : 'CODE-' + esc(p.code)}</div>
+      <div class="thumb">${p.image ? `<img loading="lazy" decoding="async" src="${p.image}" alt="${esc(p.name)} - Royal Flow panjabi">` : 'CODE-' + esc(p.code)}</div>
       <div class="info">
         <h3>${esc(p.name)}</h3>
         <div class="muted">${esc(p.desc)}</div>
@@ -438,7 +475,7 @@ function openProduct(id){
   const p = P.find(x => x.id === id); if (!p) return;
   $('#pm').innerHTML = `<div class="box">
     <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <div class="thumb" style="width:160px;border-radius:10px">${p.image ? `<img loading="lazy" decoding="async" src="${p.image}" alt="${esc(p.name)} - Yūgen panjabi">` : 'CODE-' + esc(p.code)}</div>
+      <div class="thumb" style="width:160px;border-radius:10px">${p.image ? `<img loading="lazy" decoding="async" src="${p.image}" alt="${esc(p.name)} - Royal Flow panjabi">` : 'CODE-' + esc(p.code)}</div>
       <div style="flex:1;min-width:180px">
         <h2 style="margin:0 0 6px">${esc(p.name)}</h2>
         <div class="muted">${[p.fabric, p.tier].filter(Boolean).map(esc).join(' · ')}</div>
@@ -488,7 +525,7 @@ function renderCart(){
   box.innerHTML = banner + `
     <div class="section">${lines.map(l => `
       <div class="cartline">
-        <div class="sm">${l.image ? `<img loading="lazy" decoding="async" src="${l.image}" alt="${esc(l.name)} - Yūgen panjabi">` : 'CODE-' + esc(l.code)}</div>
+        <div class="sm">${l.image ? `<img loading="lazy" decoding="async" src="${l.image}" alt="${esc(l.name)} - Royal Flow panjabi">` : 'CODE-' + esc(l.code)}</div>
         <div style="flex:1">
           <b>${esc(l.name)}</b>
           <div class="muted">${taka(l.price)}</div>
@@ -797,7 +834,7 @@ function ordersTable(list){
       <td>
         ${o.status === 'pending' ? `<button class="btn small" onclick="setOrder('${o.id}','confirmed')">কনফার্ম</button> <button class="btn small danger" onclick="setOrder('${o.id}','cancelled')">বাতিল</button>` : ''}
         ${o.status === 'confirmed' ? `<button class="btn small" onclick="setOrder('${o.id}','delivered')">ডেলিভারড</button> <button class="btn small danger" onclick="setOrder('${o.id}','cancelled')">বাতিল</button>` : ''}
-        <a class="btn small ghost" target="_blank" rel="noopener" href="https://wa.me/88${normPhone(o.phone)}?text=${encodeURIComponent('আসসালামু আলাইকুম ' + o.name + ', আপনার Yūgen অর্ডার ' + o.no + ' সম্পর্কে যোগাযোগ করছি।')}">মেসেজ</a>
+        <a class="btn small ghost" target="_blank" rel="noopener" href="https://wa.me/88${normPhone(o.phone)}?text=${encodeURIComponent('আসসালামু আলাইকুম ' + o.name + ', আপনার Royal Flow অর্ডার ' + o.no + ' সম্পর্কে যোগাযোগ করছি।')}">মেসেজ</a>
       </td>
     </tr>`).join('')}
   </table></div>`;
@@ -841,6 +878,7 @@ function productsPanel(){
           <label style="flex:1">ফেব্রিক<select name="fabric">${S.fabrics.map(x => `<option ${e.fabric === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
           <label style="flex:1">স্টেজ<select name="tier">${S.tiers.map(x => `<option ${e.tier === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
         </div>
+        <label>ক্যাটাগরি<select name="category">${catList().map(x => `<option ${e.category === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
         <label>বিবরণ<textarea name="desc" rows="2">${esc(e.desc || '')}</textarea></label>
         <label>ছবি (নতুন ছবি দিলে পুরনোটা বদলাবে)<input type="file" name="img" accept="image/*"></label>
         <div class="row">
@@ -864,7 +902,7 @@ async function saveProduct(ev){
   const cur = editId ? P.find(x => x.id === editId) : null;
   const obj = {
     code: d.get('code').trim(), name: d.get('name').trim(), price: +d.get('price'), stock: +d.get('stock'),
-    fabric: d.get('fabric'), tier: d.get('tier'), color: d.get('color'), desc: d.get('desc'),
+    fabric: d.get('fabric'), tier: d.get('tier'), category: d.get('category'), color: d.get('color'), desc: d.get('desc'),
     image: (f && f.size) ? await shrink(f) : (cur?.image || '')
   };
   try{
@@ -887,6 +925,8 @@ function catsPanel(){
     <form class="row" onsubmit="saveCats(event,'fabrics')"><input name="v" value="${S.fabrics.map(esc).join(', ')}" style="flex:1"><button class="btn">সেভ</button></form>
     <h3>স্টেজ</h3>
     <form class="row" onsubmit="saveCats(event,'tiers')"><input name="v" value="${S.tiers.map(esc).join(', ')}" style="flex:1"><button class="btn">সেভ</button></form>
+    <h3>ক্যাটাগরি (হোমপেজের কার্ড)</h3>
+    <form class="row" onsubmit="saveCats(event,'categories')"><input name="v" value="${catList().map(esc).join(', ')}" style="flex:1"><button class="btn">সেভ</button></form>
     <p class="muted">কমা (,) দিয়ে আলাদা করুন।</p></div>`;
 }
 async function saveCats(ev, key){
