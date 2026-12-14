@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yūgen | Panjabi</title>
+<meta name="description" content="Yūgen, a panjabi collection from Bangladesh. Browse fabrics and styles, order online with cash on delivery, bKash or Nagad, and track your order.">
+<meta name="theme-color" content="#6B8F7A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%236B8F7A'/><path d='M9 11h5l6 9 6-9h5l-8 12v9h-6v-9z' fill='%23F1EBDA'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--green:#6B8F7A;--dark:#2F3E36;--cream:#F1EBDA;--bg:#F7F6F1;--line:#e4e1d6;--danger:#b5483b}
@@ -55,17 +58,28 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 .wa{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;border-radius:99px;padding:12px 16px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:40;display:flex;align-items:center;gap:8px;font-weight:600}
 .soc-row{display:flex;gap:12px;justify-content:center;margin-top:10px}
 .soc{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
-@media(max-width:600px){.hero h1{font-size:24px}nav button{padding:6px}}
+html,body{max-width:100%;overflow-x:hidden}
+img,video{max-width:100%;height:auto}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;font-size:20px;padding:4px 12px;cursor:pointer;color:var(--dark)}
+.not-found{text-align:center;padding:60px 16px}
+@media(max-width:700px){
+  .menu-btn{display:block}
+  header nav{display:none;width:100%;flex-direction:column}
+  header nav.open{display:flex}
+  header nav button{text-align:left;width:100%;padding:12px 10px;min-height:44px}
+}
+@media(max-width:600px){.hero h1{font-size:24px}main{padding:14px 12px 60px}.hero{padding:32px 16px}input,select,textarea{font-size:16px}.btn{min-height:40px}.section{padding:14px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo" onclick="go('shop')">
-    <img id="logo-img" class="hidden" alt="" style="height:40px;width:auto;border-radius:8px">
+  <div class="logo" role="link" tabindex="0" aria-label="Yūgen home" onclick="go('shop')" onkeydown="if(event.key==='Enter')go('shop')">
+    <img id="logo-img" class="hidden" alt="Yūgen logo" style="height:40px;width:auto;border-radius:8px">
     <svg id="logo-svg" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#6B8F7A"/><path d="M9 11h5l6 9 6-9h5l-8 12v9h-6v-9z" fill="#F1EBDA"/></svg>
     <span id="logo-name"></span>
   </div>
+  <button class="menu-btn" aria-label="মেনু" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
   <nav>
     <button onclick="go('shop')">শপ</button>
     <button onclick="go('cart')">কার্ট <span class="badge" id="cart-count">0</span></button>
@@ -87,6 +101,9 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
   <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg>সাপোর্ট
 </a>
 <div class="modal" id="pm" onclick="if(event.target===this)closePM()"></div>
+<section id="v-notfound" class="view hidden"><main class="not-found"><h1>404</h1><p>পেজটি পাওয়া যায়নি।</p><button class="btn" onclick="go('shop')">শপে ফিরুন</button></main></section>
+<section id="v-legal" class="view hidden"><main><div id="legal-body"></div></main></section>
+<div id="cookie" class="hidden" style="position:fixed;left:0;right:0;bottom:0;background:#2F3E36;color:#fff;padding:12px 16px;z-index:70;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:220px;font-size:14px">আমরা শুধু লগইন, কার্ট ও ভাষা মনে রাখতে দরকারি স্টোরেজ ব্যবহার করি। বিজ্ঞাপন বা ট্র্যাকিং কুকি নেই। <a href="#" onclick="openLegal('privacy');return false" style="color:#F1EBDA">গোপনীয়তা নীতি</a></span><button class="btn" onclick="acceptCookies()">ঠিক আছে</button></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
@@ -249,9 +266,88 @@ function applyLang(){
 function toggleLang(){
   LANG = LANG === 'en' ? 'bn' : 'en';
   localStorage.setItem('yg_lang', LANG);
+  applySettings();
   applyLang();
 }
 new MutationObserver(() => applyLang()).observe(document.body, {childList: true, subtree: true});
+
+// ================= LEGAL, COOKIE & BUSINESS INFO =================
+const BIZ_DEF = {name:'[আপনার ব্যবসার আইনি নাম]', address:'[ব্যবসার পূর্ণ ঠিকানা]', officer:'[অভিযোগ কর্মকর্তার নাম]', officerEmail:'[অভিযোগের ইমেইল]', officerPhone:'[অভিযোগের ফোন]', returnDays:'7'};
+function biz(){
+  const b = {...BIZ_DEF};
+  Object.entries(S.biz || {}).forEach(([k, v]) => { if (v) b[k] = v; });
+  return b;
+}
+let legalKey = 'privacy';
+function openLegal(k){ legalKey = k; go('legal'); }
+function legalBody(k){
+  const b = biz(), en = LANG === 'en';
+  const phone = S.phone;
+  const B = {
+    privacy: en ? `<h3>Privacy Policy</h3>
+      <p>We collect only what we need to run your orders: name, phone, delivery address, email (optional) and your order history. We do not sell your data.</p>
+      <p>Data is stored with Google Firebase. The site uses Firebase sign-in, Google Fonts, WhatsApp and social media links; these may set their own cookies. We use no advertising or tracking cookies.</p>
+      <p>You can view, correct or ask us to delete your data by contacting the grievance officer.</p>`
+    : `<h3>গোপনীয়তা নীতি</h3>
+      <p>অর্ডার চালানোর জন্য শুধু দরকারি তথ্য নেওয়া হয়: নাম, ফোন, ডেলিভারি ঠিকানা, ইমেইল (ঐচ্ছিক) ও অর্ডার ইতিহাস। আমরা আপনার তথ্য বিক্রি করি না।</p>
+      <p>তথ্য Google Firebase-এ সংরক্ষিত থাকে। সাইটে Firebase সাইন-ইন, Google Fonts, WhatsApp ও সোশ্যাল মিডিয়া লিংক ব্যবহার হয়; এগুলো নিজস্ব কুকি সেট করতে পারে। আমরা বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না।</p>
+      <p>আপনার তথ্য দেখতে, সংশোধন করতে বা মুছতে অভিযোগ কর্মকর্তার সাথে যোগাযোগ করুন।</p>`,
+    terms: en ? `<h3>Terms & Conditions</h3>
+      <p>By using this site and placing an order, you agree to these terms.</p>
+      <p>Prices are in BDT (৳). The delivery fee is shown in your cart before you order. There are no hidden charges.</p>
+      <p>Product images are for illustration; colours can look slightly different on screens. Product photos and content belong to ${b.name} and may not be copied.</p>
+      <p>If stock or price was entered wrongly, we may cancel the order and will inform you.</p>`
+    : `<h3>শর্তাবলী</h3>
+      <p>এই সাইট ব্যবহার বা অর্ডার করলে আপনি এই শর্তাবলীতে সম্মত হচ্ছেন।</p>
+      <p>দাম টাকায় (৳)। ডেলিভারি চার্জ অর্ডারের আগে কার্টে দেখানো হয়। কোনো লুকানো চার্জ নেই।</p>
+      <p>প্রোডাক্টের ছবি শুধু নমুনা; স্ক্রিনভেদে রং সামান্য আলাদা লাগতে পারে। প্রোডাক্টের ছবি ও লেখা ${b.name}-এর, অনুমতি ছাড়া কপি করা যাবে না।</p>
+      <p>স্টক বা দাম ভুল লেখা হলে আমরা অর্ডার বাতিল করতে পারি, তখন আপনাকে জানানো হবে।</p>`,
+    refund: en ? `<h3>Refund & Cancellation</h3>
+      <p><b>Cancellation:</b> You can cancel while the order is pending (before we confirm it). After confirmation, contact us on WhatsApp at ${phone}. Once dispatched, cancellation may not be possible.</p>
+      <p><b>Returns:</b> If an item is defective or wrong, contact us within ${b.returnDays} days of delivery. Items must be unused, with original tags.</p>
+      <p><b>Refunds:</b> Approved refunds are paid to bKash or Nagad within 7 working days after we receive the item.</p>`
+    : `<h3>রিফান্ড ও বাতিলকরণ</h3>
+      <p><b>বাতিল:</b> অর্ডার পেন্ডিং থাকা অবস্থায় (আমরা কনফার্ম করার আগে) বাতিল করতে পারবেন। কনফার্মের পর WhatsApp-এ ${phone} নম্বরে যোগাযোগ করুন। ডেলিভারির জন্য পাঠানো হয়ে গেলে বাতিল সম্ভব নাও হতে পারে।</p>
+      <p><b>ফেরত:</b> প্রোডাক্ট ত্রুটিপূর্ণ বা ভুল হলে ডেলিভারির ${b.returnDays} দিনের মধ্যে যোগাযোগ করুন। প্রোডাক্ট ব্যবহার না করা ও মূল ট্যাগসহ হতে হবে।</p>
+      <p><b>রিফান্ড:</b> অনুমোদিত রিফান্ড আমরা প্রোডাক্ট ফেরত পাওয়ার পর ৭ কর্মদিবসের মধ্যে বিকাশ বা নগদে দেব।</p>`,
+    grievance: en ? `<h3>Grievance Officer</h3>
+      <p>Name: ${b.officer}<br>Email: ${mailLink(b.officerEmail)}<br>Phone: ${telLink(b.officerPhone)}<br>Address: ${b.address}</p>
+      <p>Send complaints about your data, orders or products to the officer above. We will respond within a reasonable time.</p>`
+    : `<h3>অভিযোগ কর্মকর্তা</h3>
+      <p>নাম: ${b.officer}<br>ইমেইল: ${mailLink(b.officerEmail)}<br>ফোন: ${telLink(b.officerPhone)}<br>ঠিকানা: ${b.address}</p>
+      <p>আপনার তথ্য, অর্ডার বা প্রোডাক্ট নিয়ে অভিযোগ উপরের কর্মকর্তার কাছে পাঠান। যুক্তিসঙ্গত সময়ের মধ্যে উত্তর দেওয়া হবে।</p>`
+  };
+  return B[k] || '';
+}
+function renderLegal(){
+  const en = LANG === 'en';
+  const tabs = [['privacy', en ? 'Privacy' : 'গোপনীয়তা'], ['terms', en ? 'Terms' : 'শর্তাবলী'], ['refund', en ? 'Refund' : 'রিফান্ড'], ['grievance', en ? 'Grievance' : 'অভিযোগ']];
+  $('#legal-body').innerHTML = `<div class="tabs">${tabs.map(([k, l]) => `<button class="btn small ${legalKey === k ? '' : 'ghost'}" onclick="openLegal('${k}')">${l}</button>`).join('')}</div><div class="section">${legalBody(legalKey)}</div>`;
+}
+function legalLinks(){
+  const en = LANG === 'en';
+  const names = {privacy: en ? 'Privacy' : 'গোপনীয়তা', terms: en ? 'Terms' : 'শর্তাবলী', refund: en ? 'Refund' : 'রিফান্ড', grievance: en ? 'Grievance' : 'অভিযোগ'};
+  return Object.keys(names).map(k => `<a href="#" onclick="openLegal('${k}');return false" style="color:inherit">${names[k]}</a>`).join(' · ');
+}
+function bizLine(){ const b = biz(); return `<div style="font-size:13px">© ${new Date().getFullYear()} ${esc(b.name)} · ${esc(b.address)}</div>`; }
+function acceptCookies(){ localStorage.setItem('yg_consent', '1'); $('#cookie').classList.add('hidden'); }
+if (!localStorage.getItem('yg_consent')) setTimeout(() => $('#cookie').classList.remove('hidden'), 0);
+
+// ================= SITE HELPERS (links, menu) =================
+function telLink(p){
+  let d = String(p || '').replace(/[^\d+]/g, '');
+  if (d.replace(/\D/g, '').length < 8) return esc(p);
+  if (/^0/.test(d)) d = '+880' + d.slice(1);
+  return '<a href="tel:' + d + '" style="color:inherit">' + esc(p) + '</a>';
+}
+function mailLink(e){
+  if (!/@/.test(e || '')) return esc(e);
+  return '<a href="mailto:' + esc(e) + '" style="color:inherit">' + esc(e) + '</a>';
+}
+function toggleMenu(btn){
+  const o = document.querySelector('header nav').classList.toggle('open');
+  btn.setAttribute('aria-expanded', o);
+}
 
 // ================= STATE =================
 let S = {...DS};
@@ -296,9 +392,12 @@ function render(){
   if (view === 'cart') renderCart();
   if (view === 'acc') renderAcc();
   if (view === 'admin') renderAdmin();
+  if (view === 'legal') renderLegal();
 }
 function go(v){
   view = v;
+  document.title = S.name + ' | ' + ({shop:'Panjabi Collection', cart:'Cart & Checkout', acc:'My Account', admin:'Admin', legal:'Policies', notfound:'Page not found'}[v] || 'Panjabi');
+  const nav = document.querySelector('header nav'); if (nav) nav.classList.remove('open');
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('hidden', x.id !== 'v-' + v));
   render(); window.scrollTo(0, 0);
 }
@@ -313,7 +412,7 @@ function applySettings(){
   $('#logo-svg').classList.toggle('hidden', !!S.logo);
   $('#hero-title').textContent = S.tagline;
   $('#hero-text').textContent = S.hero;
-  $('#footer').innerHTML = esc(S.name) + ' · যোগাযোগ: ' + esc(S.phone) + '<div class="soc-row">' + SOC.map(([k, l, ico]) => `<a class="soc" title="${l}" href="${esc((S.social || {})[k] || '#')}" target="_blank" rel="noopener" onclick="if(!(S.social||{})['${k}']){event.preventDefault();toast('${l} লিংক এখনো যোগ করা হয়নি')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">${ico}</svg></a>`).join('') + '</div>';
+  $('#footer').innerHTML = '<div style="margin-bottom:6px">' + legalLinks() + '</div>' + bizLine() + esc(S.name) + ' · যোগাযোগ: ' + telLink(S.phone) + '<div class="soc-row">' + SOC.map(([k, l, ico]) => `<a class="soc" title="${l}" href="${esc((S.social || {})[k] || '#')}" target="_blank" rel="noopener" onclick="if(!(S.social||{})['${k}']){event.preventDefault();toast('${l} লিংক এখনো যোগ করা হয়নি')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">${ico}</svg></a>`).join('') + '</div>';
 }
 
 // ---------- SHOP ----------
@@ -326,7 +425,7 @@ function renderShop(){
   const list = P.filter(p => (!fF || p.fabric === fF) && (!fT || p.tier === fT));
   $('#grid').innerHTML = list.map(p => `
     <div class="card">
-      <div class="thumb">${p.image ? `<img src="${p.image}" alt="">` : 'CODE-' + esc(p.code)}</div>
+      <div class="thumb">${p.image ? `<img loading="lazy" decoding="async" src="${p.image}" alt="${esc(p.name)} - Yūgen panjabi">` : 'CODE-' + esc(p.code)}</div>
       <div class="info">
         <h3>${esc(p.name)}</h3>
         <div class="muted">${esc(p.desc)}</div>
@@ -339,7 +438,7 @@ function openProduct(id){
   const p = P.find(x => x.id === id); if (!p) return;
   $('#pm').innerHTML = `<div class="box">
     <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <div class="thumb" style="width:160px;border-radius:10px">${p.image ? `<img src="${p.image}" alt="">` : 'CODE-' + esc(p.code)}</div>
+      <div class="thumb" style="width:160px;border-radius:10px">${p.image ? `<img loading="lazy" decoding="async" src="${p.image}" alt="${esc(p.name)} - Yūgen panjabi">` : 'CODE-' + esc(p.code)}</div>
       <div style="flex:1;min-width:180px">
         <h2 style="margin:0 0 6px">${esc(p.name)}</h2>
         <div class="muted">${[p.fabric, p.tier].filter(Boolean).map(esc).join(' · ')}</div>
@@ -389,7 +488,7 @@ function renderCart(){
   box.innerHTML = banner + `
     <div class="section">${lines.map(l => `
       <div class="cartline">
-        <div class="sm">${l.image ? `<img src="${l.image}" alt="">` : 'CODE-' + esc(l.code)}</div>
+        <div class="sm">${l.image ? `<img loading="lazy" decoding="async" src="${l.image}" alt="${esc(l.name)} - Yūgen panjabi">` : 'CODE-' + esc(l.code)}</div>
         <div style="flex:1">
           <b>${esc(l.name)}</b>
           <div class="muted">${taka(l.price)}</div>
@@ -413,7 +512,7 @@ function renderCart(){
       <label>ফোন নম্বর<input name="phone" value="${esc(prof?.phone || '')}" required></label>
       <label>ঠিকানা<textarea name="address" rows="2" required>${esc(prof?.addresses?.present?.line || '')}</textarea></label>
       <label>পেমেন্ট পদ্ধতি<select name="pay"><option>ক্যাশ অন ডেলিভারি</option><option>বিকাশ</option><option>নগদ</option></select></label>
-      <button class="btn" style="width:100%">অর্ডার পাঠান</button>
+      <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="agree" required style="width:auto;margin-top:4px"> আমি <a href="#" onclick="openLegal('terms');return false">শর্তাবলী</a>, <a href="#" onclick="openLegal('refund');return false">রিফান্ড নীতি</a> ও <a href="#" onclick="openLegal('privacy');return false">গোপনীয়তা নীতিতে</a> সম্মত</label><button class="btn" style="width:100%">অর্ডার পাঠান</button>
     </form>`;
 }
 async function placeOrder(ev){
@@ -446,7 +545,7 @@ function renderAccIn(){
     root.innerHTML = `<div class="section" style="max-width:420px;margin:0 auto">
       <div class="tabs"><button class="btn small ${accTab === 'login' ? '' : 'ghost'}" onclick="accTab='login';render()">লগইন</button><button class="btn small ${accTab === 'signup' ? '' : 'ghost'}" onclick="accTab='signup';render()">নতুন অ্যাকাউন্ট</button></div>
       ${accTab === 'login' ? `${loginForm()}`
-        : `<form onsubmit="doSignup(event)"><label>নাম<input name="n" required></label><label>ইমেইল<input type="email" name="e" required></label><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input type="password" name="p" minlength="6" required></label><button class="btn" style="width:100%">অ্যাকাউন্ট খুলুন</button></form><p class="muted">অ্যাকাউন্ট খোলার পর ইমেইলে কনফার্মেশন লিংক যাবে।</p>`}
+        : `<form onsubmit="doSignup(event)"><label>নাম<input name="n" required></label><label>ইমেইল<input type="email" name="e" required></label><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input type="password" name="p" minlength="6" required></label><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="agree" required style="width:auto;margin-top:4px"> আমি <a href="#" onclick="openLegal('terms');return false">শর্তাবলী</a> ও <a href="#" onclick="openLegal('privacy');return false">গোপনীয়তা নীতিতে</a> সম্মত</label><button class="btn" style="width:100%">অ্যাকাউন্ট খুলুন</button></form><p class="muted">অ্যাকাউন্ট খোলার পর ইমেইলে কনফার্মেশন লিংক যাবে।</p>`}
     </div>`;
     return;
   }
@@ -476,11 +575,11 @@ function addrBlock(key, label, a){
 function profileHTML(){
   const p = prof || {}; const ad = p.addresses || {};
   const initial = esc((p.name || me.email || 'U').charAt(0));
-  const pic = p.photo ? `<img src="${p.photo}" style="width:100%;height:100%;object-fit:cover" alt="">` : initial;
+  const pic = p.photo ? `<img loading="lazy" decoding="async" src="${p.photo}" style="width:100%;height:100%;object-fit:cover" alt="">` : initial;
   const loc = p.location ? `<a href="https://maps.google.com/?q=${p.location.lat},${p.location.lng}" target="_blank" rel="noopener">ম্যাপে দেখুন</a>` : 'লোকেশন সেট করা নেই';
   return `<div class="section"><div class="row" style="gap:16px">
       <div style="width:84px;height:84px;border-radius:50%;background:var(--cream);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:700;font-size:28px">${pic}</div>
-      <div style="flex:1;min-width:180px"><b>${esc(p.name || '')}</b><div class="muted">${esc(me.email || '')} ${esc(p.phone || '')}</div>
+      <div style="flex:1;min-width:180px"><b>${esc(p.name || '')}</b><div class="muted">${me.email ? mailLink(me.email) : ''} ${p.phone ? telLink(p.phone) : ''}</div>
       <label style="margin:8px 0 0">প্রোফাইল ছবি<input type="file" accept="image/*" onchange="uploadPhoto(this)"></label></div></div></div>
     <form class="section" onsubmit="saveProfile(event)"><h3 style="margin-top:0">প্রোফাইল</h3>
       <label>নাম<input name="name" value="${esc(p.name || '')}" required></label>
@@ -558,7 +657,7 @@ async function ensureUser(u){
 function accLoginBox(){
   return `<div class="section" style="max-width:420px;margin:0 auto">
     <div class="tabs"><button class="btn small ${accTab === 'login' ? '' : 'ghost'}" onclick="accTab='login';render()">লগইন</button><button class="btn small ${accTab === 'signup' ? '' : 'ghost'}" onclick="accTab='signup';render()">নতুন অ্যাকাউন্ট</button></div>
-    ${accTab === 'login' ? loginForm() : `${googleBtn()}<form onsubmit="doSignup(event)"><label>নাম<input name="n" required></label><label>ইমেইল<input type="email" name="e" required></label><label>মোবাইল নম্বর (ঐচ্ছিক)<input type="tel" name="ph"></label><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input type="password" name="p" minlength="6" required></label><button class="btn" style="width:100%">অ্যাকাউন্ট খুলুন</button></form><p class="muted">ইমেইলে কনফার্মেশন লিংক যাবে, লিংকে ক্লিক করে লগইন করুন।</p>`}
+    ${accTab === 'login' ? loginForm() : `${googleBtn()}<form onsubmit="doSignup(event)"><label>নাম<input name="n" required></label><label>ইমেইল<input type="email" name="e" required></label><label>মোবাইল নম্বর (ঐচ্ছিক)<input type="tel" name="ph"></label><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input type="password" name="p" minlength="6" required></label><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="agree" required style="width:auto;margin-top:4px"> আমি <a href="#" onclick="openLegal('terms');return false">শর্তাবলী</a> ও <a href="#" onclick="openLegal('privacy');return false">গোপনীয়তা নীতিতে</a> সম্মত</label><button class="btn" style="width:100%">অ্যাকাউন্ট খুলুন</button></form><p class="muted">ইমেইলে কনফার্মেশন লিংক যাবে, লিংকে ক্লিক করে লগইন করুন।</p>`}
   </div>`;
 }
 let confirmRes = null, recv = null, pendingProfile = {name:'', email:''};
@@ -819,6 +918,13 @@ function sitePanel(){
         <label style="flex:1">ডেলিভারি চার্জ (৳)<input type="number" name="delivery" value="${S.delivery}"></label>
         <label style="width:120px">থিম কালার<input type="color" name="color" value="${S.color}"></label>
       </div>
+      <h3>ব্যবসার তথ্য (ফুটার ও পলিসি পেজে দেখাবে)</h3>
+      <label>ব্যবসার আইনি নাম<input name="bname" value="${esc(biz().name)}"></label>
+      <label>ঠিকানা<input name="baddr" value="${esc(biz().address)}"></label>
+      <label>অভিযোগ কর্মকর্তার নাম<input name="bofficer" value="${esc(biz().officer)}"></label>
+      <label>অভিযোগের ইমেইল<input name="bemail" value="${esc(biz().officerEmail)}"></label>
+      <label>অভিযোগের ফোন<input name="bphone" value="${esc(biz().officerPhone)}"></label>
+      <label>ফেরতের সময়সীমা (দিন)<input name="bdays" value="${esc(biz().returnDays)}"></label>
       <h3>সোশ্যাল মিডিয়া লিংক</h3>
       <label>Facebook<input name="facebook" value="${esc(so.facebook || '')}"></label>
       <label>Instagram<input name="instagram" value="${esc(so.instagram || '')}"></label>
@@ -831,7 +937,7 @@ async function saveSite(ev){
   ev.preventDefault();
   const d = new FormData(ev.target);
   const v = {name:d.get('name'), tagline:d.get('tagline'), hero:d.get('hero'), phone:d.get('phone'), delivery:+d.get('delivery'), color:d.get('color'),
-    social:{facebook:d.get('facebook') || '', instagram:d.get('instagram') || '', tiktok:d.get('tiktok') || '', youtube:d.get('youtube') || ''}};
+    social:{facebook:d.get('facebook') || '', instagram:d.get('instagram') || '', tiktok:d.get('tiktok') || '', youtube:d.get('youtube') || ''}, biz:{name:d.get('bname') || '', address:d.get('baddr') || '', officer:d.get('bofficer') || '', officerEmail:d.get('bemail') || '', officerPhone:d.get('bphone') || '', returnDays:d.get('bdays') || '7'}};
   try{ await db.collection('settings').doc('site').set(v, {merge: true}); toast('সেটিংস সেভ হয়েছে'); }
   catch(e){ toast('সেভ ব্যর্থ: ' + e.message); }
 }
@@ -867,7 +973,7 @@ applySettings();
 updateBadge();
 ownerRoute = location.hash === '#owner';
 adminRoute = location.hash === '#admin' || ownerRoute;
-go(adminRoute ? 'admin' : 'shop');
+go(adminRoute ? 'admin' : (location.hash && !['#owner','#admin'].includes(location.hash) ? 'notfound' : 'shop'));
 </script>
 </body>
 </html>
